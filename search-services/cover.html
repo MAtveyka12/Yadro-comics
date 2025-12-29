@@ -1,0 +1,4495 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>aaa: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">yadro.com/course/api/adapters/aaa/auth.go (90.3%)</option>
+				
+				<option value="file1">yadro.com/course/api/adapters/rest/api.go (90.8%)</option>
+				
+				<option value="file2">yadro.com/course/api/adapters/rest/middleware/auth.go (100.0%)</option>
+				
+				<option value="file3">yadro.com/course/api/adapters/rest/middleware/concurrency.go (94.7%)</option>
+				
+				<option value="file4">yadro.com/course/api/adapters/rest/middleware/rate.go (94.4%)</option>
+				
+				<option value="file5">yadro.com/course/api/adapters/rest/mock/api.go (0.0%)</option>
+				
+				<option value="file6">yadro.com/course/api/adapters/search/search.go (0.0%)</option>
+				
+				<option value="file7">yadro.com/course/api/adapters/update/update.go (0.0%)</option>
+				
+				<option value="file8">yadro.com/course/api/adapters/words/words.go (0.0%)</option>
+				
+				<option value="file9">yadro.com/course/api/cmd/run/main.go (0.0%)</option>
+				
+				<option value="file10">yadro.com/course/api/config/config.go (0.0%)</option>
+				
+				<option value="file11">yadro.com/course/api/core/mock/ports.go (0.0%)</option>
+				
+				<option value="file12">yadro.com/course/search/adapters/db/storage.go (0.0%)</option>
+				
+				<option value="file13">yadro.com/course/search/adapters/grpc/server.go (100.0%)</option>
+				
+				<option value="file14">yadro.com/course/search/adapters/initiator/initiator.go (93.3%)</option>
+				
+				<option value="file15">yadro.com/course/search/adapters/nats/subscriber.go (0.0%)</option>
+				
+				<option value="file16">yadro.com/course/search/adapters/words/words.go (0.0%)</option>
+				
+				<option value="file17">yadro.com/course/search/cmd/run/main.go (0.0%)</option>
+				
+				<option value="file18">yadro.com/course/search/config/config.go (0.0%)</option>
+				
+				<option value="file19">yadro.com/course/search/core/mock/ports.go (0.0%)</option>
+				
+				<option value="file20">yadro.com/course/search/core/service.go (97.2%)</option>
+				
+				<option value="file21">yadro.com/course/update/adapters/db/migrations.go (0.0%)</option>
+				
+				<option value="file22">yadro.com/course/update/adapters/db/storage.go (0.0%)</option>
+				
+				<option value="file23">yadro.com/course/update/adapters/db/tx/ctx_manager.go (0.0%)</option>
+				
+				<option value="file24">yadro.com/course/update/adapters/db/tx/transaction.go (0.0%)</option>
+				
+				<option value="file25">yadro.com/course/update/adapters/db/tx/tx_manager.go (0.0%)</option>
+				
+				<option value="file26">yadro.com/course/update/adapters/grpc/server.go (75.9%)</option>
+				
+				<option value="file27">yadro.com/course/update/adapters/nats/publisher.go (0.0%)</option>
+				
+				<option value="file28">yadro.com/course/update/adapters/words/words.go (0.0%)</option>
+				
+				<option value="file29">yadro.com/course/update/adapters/xkcd/xkcd.go (91.5%)</option>
+				
+				<option value="file30">yadro.com/course/update/cmd/run/main.go (0.0%)</option>
+				
+				<option value="file31">yadro.com/course/update/config/config.go (0.0%)</option>
+				
+				<option value="file32">yadro.com/course/update/core/mock/ports.go (0.0%)</option>
+				
+				<option value="file33">yadro.com/course/update/core/service.go (98.8%)</option>
+				
+				<option value="file34">yadro.com/course/words/cmd/run/main.go (0.0%)</option>
+				
+				<option value="file35">yadro.com/course/words/config/config.go (0.0%)</option>
+				
+				<option value="file36">yadro.com/course/words/internal/app/app.go (0.0%)</option>
+				
+				<option value="file37">yadro.com/course/words/internal/controllers/handler.go (100.0%)</option>
+				
+				<option value="file38">yadro.com/course/words/internal/controllers/handler_norm.go (83.3%)</option>
+				
+				<option value="file39">yadro.com/course/words/internal/controllers/handler_ping.go (100.0%)</option>
+				
+				<option value="file40">yadro.com/course/words/internal/service/mock/words_service.go (0.0%)</option>
+				
+				<option value="file41">yadro.com/course/words/internal/service/service.go (0.0%)</option>
+				
+				<option value="file42">yadro.com/course/words/internal/service/words_service.go (100.0%)</option>
+				
+				<option value="file43">yadro.com/course/words/pkg/grpc_server/server.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package aaa
+
+import (
+        "errors"
+        "fmt"
+        "log/slog"
+        "os"
+        "time"
+
+        "github.com/golang-jwt/jwt/v5"
+)
+
+const secretKey = "something secret here" // token sign key
+const adminRole = "superuser"             // token subject
+
+// Authentication, Authorization, Accounting
+type AAA struct {
+        users    map[string]string
+        tokenTTL time.Duration
+        log      *slog.Logger
+}
+
+func New(tokenTTL time.Duration, log *slog.Logger) (AAA, error) <span class="cov8" title="1">{
+        const adminUser = "ADMIN_USER"
+        const adminPass = "ADMIN_PASSWORD"
+
+        user, ok := os.LookupEnv(adminUser)
+        if !ok </span><span class="cov8" title="1">{
+                return AAA{}, fmt.Errorf("could not get admin user from enviroment")
+        }</span>
+
+        <span class="cov8" title="1">password, ok := os.LookupEnv(adminPass)
+        if !ok </span><span class="cov8" title="1">{
+                return AAA{}, fmt.Errorf("could not get admin password from enviroment")
+        }</span>
+
+        <span class="cov8" title="1">return AAA{
+                users:    map[string]string{user: password},
+                tokenTTL: tokenTTL,
+                log:      log,
+        }, nil</span>
+}
+
+func (a AAA) Login(name, password string) (string, error) <span class="cov8" title="1">{
+        expectedPassword, ok := a.users[name]
+        if !ok || expectedPassword != password </span><span class="cov8" title="1">{
+                return "", errors.New("invalid credentials")
+        }</span>
+
+        <span class="cov8" title="1">now := time.Now()
+        claims := jwt.RegisteredClaims{
+                Subject:   adminRole,
+                IssuedAt:  jwt.NewNumericDate(now),
+                ExpiresAt: jwt.NewNumericDate(now.Add(a.tokenTTL)),
+        }
+
+        token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+        tokenString, err := token.SignedString([]byte(secretKey))
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("failed to sign token: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return tokenString, nil</span>
+}
+
+func (a AAA) Verify(tokenString string) error <span class="cov8" title="1">{
+        claims := &amp;jwt.RegisteredClaims{}
+        token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) </span><span class="cov8" title="1">{
+                if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+                }</span>
+                <span class="cov8" title="1">return []byte(secretKey), nil</span>
+        })
+
+        <span class="cov8" title="1">if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("failed to parse token: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if !token.Valid </span><span class="cov0" title="0">{
+                return errors.New("token is not valid")
+        }</span>
+
+        <span class="cov8" title="1">if claims.Subject != adminRole </span><span class="cov8" title="1">{
+                return errors.New("invalid token subject")
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package rest
+
+import (
+        "context"
+        "encoding/json"
+        "errors"
+        "io"
+        "log/slog"
+        "net/http"
+        "strconv"
+        "strings"
+        "time"
+
+        "yadro.com/course/api/core"
+)
+
+type pingResponse struct {
+        Replies map[string]string `json:"replies"`
+}
+
+type updateStatsResponse struct {
+        WordsTotal    int `json:"words_total"`
+        WordsUnique   int `json:"words_unique"`
+        ComicsFetched int `json:"comics_fetched"`
+        ComicsTotal   int `json:"comics_total"`
+}
+
+type updateStatusResponse struct {
+        Status string `json:"status"`
+}
+
+type searchComic struct {
+        ID  int    `json:"id"`
+        URL string `json:"url"`
+}
+
+type searchResponse struct {
+        Comics []searchComic `json:"comics"`
+        Total  int           `json:"total"`
+}
+
+type loginRequest struct {
+        Name     string `json:"name"`
+        Password string `json:"password"`
+}
+
+func NewPingHandler(log *slog.Logger, pingers map[string]core.Pinger) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                replies := make(map[string]string, len(pingers))
+                for name, p := range pingers </span><span class="cov8" title="1">{
+                        if err := p.Ping(r.Context()); err != nil </span><span class="cov8" title="1">{
+                                replies[name] = "unavailable"
+                                log.Warn("service ping failed", slog.String("service", name), slog.Any("err", err))
+                                continue</span>
+                        }
+
+                        <span class="cov8" title="1">replies[name] = "ok"</span>
+                }
+
+                <span class="cov8" title="1">if err := writeJSON(w, http.StatusOK, pingResponse{Replies: replies}); err != nil </span><span class="cov0" title="0">{
+                        log.Error("write ping response failed", slog.Any("err", err))
+                }</span>
+        }
+}
+
+type Authenticator interface {
+        Login(user, password string) (string, error)
+}
+
+func NewLoginHandler(log *slog.Logger, auth Authenticator) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                if r.Method != http.MethodPost </span><span class="cov8" title="1">{
+                        writeError(w, http.StatusMethodNotAllowed)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">body, err := io.ReadAll(r.Body)
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Error("failed to read login request body", slog.Any("err", err))
+                        writeError(w, http.StatusBadRequest)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">var req loginRequest
+                if err := json.Unmarshal(body, &amp;req); err != nil </span><span class="cov8" title="1">{
+                        log.Error("failed to unmarshal login request", slog.Any("err", err))
+                        writeError(w, http.StatusBadRequest)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">token, err := auth.Login(req.Name, req.Password)
+                if err != nil </span><span class="cov8" title="1">{
+                        writeError(w, http.StatusUnauthorized)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">w.Header().Set("Content-Type", "text/plain")
+                w.WriteHeader(http.StatusOK)
+                if _, err := w.Write([]byte(token)); err != nil </span><span class="cov0" title="0">{
+                        log.Error("failed to write login response", slog.Any("err", err))
+                }</span>
+        }
+}
+
+func NewUpdateHandler(log *slog.Logger, updater core.Updater) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+                defer cancel()
+
+                err := updater.Update(ctx)
+
+                if errors.Is(r.Context().Err(), context.Canceled) </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov8" title="1">if err != nil </span><span class="cov8" title="1">{
+                        if errors.Is(err, core.ErrUpdateInProgress) </span><span class="cov8" title="1">{
+                                w.WriteHeader(http.StatusAccepted)
+                                _, _ = w.Write([]byte{})
+                                return
+                        }</span>
+                        <span class="cov8" title="1">log.Error("update failed", slog.Any("err", err))
+                        writeError(w, http.StatusInternalServerError)
+                        return</span>
+                }
+
+                <span class="cov8" title="1">w.WriteHeader(http.StatusOK)
+                _, _ = w.Write([]byte{})</span>
+        }
+}
+
+func NewUpdateStatsHandler(log *slog.Logger, updater core.Updater) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                stats, err := updater.Stats(r.Context())
+                if err != nil </span><span class="cov8" title="1">{
+                        log.Error("failed to get stats", slog.Any("err", err))
+                        writeError(w, http.StatusInternalServerError)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">resp := updateStatsResponse{
+                        WordsTotal:    stats.WordsTotal,
+                        WordsUnique:   stats.WordsUnique,
+                        ComicsFetched: stats.ComicsFetched,
+                        ComicsTotal:   stats.ComicsTotal,
+                }
+
+                if err := writeJSON(w, http.StatusOK, resp); err != nil </span><span class="cov0" title="0">{
+                        log.Error("write stats response failed", slog.Any("err", err))
+                }</span>
+        }
+}
+
+func NewUpdateStatusHandler(log *slog.Logger, updater core.Updater) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                status, err := updater.Status(r.Context())
+                if err != nil </span><span class="cov8" title="1">{
+                        log.Error("failed to get status", slog.Any("err", err))
+                        writeError(w, http.StatusInternalServerError)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">var statusStr string
+                switch status </span>{
+                case core.StatusUpdateRunning:<span class="cov8" title="1">
+                        statusStr = "running"</span>
+                case core.StatusUpdateIdle:<span class="cov8" title="1">
+                        statusStr = "idle"</span>
+                default:<span class="cov8" title="1">
+                        statusStr = "unknown"</span>
+                }
+
+                <span class="cov8" title="1">resp := updateStatusResponse{Status: statusStr}
+
+                if err := writeJSON(w, http.StatusOK, resp); err != nil </span><span class="cov0" title="0">{
+                        log.Error("write status response failed", slog.Any("err", err))
+                }</span>
+        }
+}
+
+func NewDropHandler(log *slog.Logger, updater core.Updater) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+                defer cancel()
+
+                err := updater.Drop(ctx)
+
+                if errors.Is(r.Context().Err(), context.Canceled) </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov8" title="1">if err != nil </span><span class="cov8" title="1">{
+                        log.Error("failed to drop", slog.Any("err", err))
+                        writeError(w, http.StatusInternalServerError)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">w.WriteHeader(http.StatusOK)
+                _, _ = w.Write([]byte{})</span>
+        }
+}
+
+func NewSearchHandler(log *slog.Logger, searcher core.Searcher) http.HandlerFunc <span class="cov8" title="1">{
+        const defaultLimit = 10
+
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                phrase := strings.TrimSpace(r.URL.Query().Get("phrase"))
+                if phrase == "" </span><span class="cov8" title="1">{
+                        writeError(w, http.StatusBadRequest)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">limit := defaultLimit
+                if rawLimit := r.URL.Query().Get("limit"); rawLimit != "" </span><span class="cov8" title="1">{
+                        value, err := strconv.Atoi(rawLimit)
+                        if err != nil || value &lt;= 0 </span><span class="cov8" title="1">{
+                                writeError(w, http.StatusBadRequest)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">limit = value</span>
+                }
+
+                <span class="cov8" title="1">comics, err := searcher.Search(r.Context(), phrase, limit)
+                if err != nil </span><span class="cov8" title="1">{
+                        if errors.Is(err, core.ErrInvalidSearchQuery) </span><span class="cov8" title="1">{
+                                writeError(w, http.StatusBadRequest)
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">log.Error("search request failed", slog.Any("err", err))
+                        writeError(w, http.StatusBadGateway)
+                        return</span>
+                }
+
+                <span class="cov8" title="1">resp := searchResponse{
+                        Comics: make([]searchComic, 0, len(comics)),
+                        Total:  len(comics),
+                }
+
+                for _, comic := range comics </span><span class="cov8" title="1">{
+                        resp.Comics = append(resp.Comics, searchComic{
+                                ID:  comic.ID,
+                                URL: comic.URL,
+                        })
+                }</span>
+
+                <span class="cov8" title="1">if err := writeJSON(w, http.StatusOK, resp); err != nil </span><span class="cov0" title="0">{
+                        log.Error("write search response failed", slog.Any("err", err))
+                }</span>
+        }
+}
+
+func NewIndexSearchHandler(log *slog.Logger, searcher core.Searcher) http.HandlerFunc <span class="cov8" title="1">{
+        const defaultLimit = 10
+
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                phrase := strings.TrimSpace(r.URL.Query().Get("phrase"))
+                if phrase == "" </span><span class="cov8" title="1">{
+                        writeError(w, http.StatusBadRequest)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">limit := defaultLimit
+                if rawLimit := r.URL.Query().Get("limit"); rawLimit != "" </span><span class="cov8" title="1">{
+                        value, err := strconv.Atoi(rawLimit)
+                        if err != nil || value &lt;= 0 </span><span class="cov0" title="0">{
+                                writeError(w, http.StatusBadRequest)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">limit = value</span>
+                }
+
+                <span class="cov8" title="1">comics, err := searcher.SearchIndex(r.Context(), phrase, limit)
+                if err != nil </span><span class="cov8" title="1">{
+                        if errors.Is(err, core.ErrInvalidSearchQuery) </span><span class="cov8" title="1">{
+                                writeError(w, http.StatusBadRequest)
+                                return
+                        }</span>
+
+                        <span class="cov8" title="1">log.Error("index search request failed", slog.Any("err", err))
+                        writeError(w, http.StatusBadGateway)
+                        return</span>
+                }
+
+                <span class="cov8" title="1">resp := searchResponse{
+                        Comics: make([]searchComic, 0, len(comics)),
+                        Total:  len(comics),
+                }
+
+                for _, comic := range comics </span><span class="cov8" title="1">{
+                        resp.Comics = append(resp.Comics, searchComic{
+                                ID:  comic.ID,
+                                URL: comic.URL,
+                        })
+                }</span>
+
+                <span class="cov8" title="1">if err := writeJSON(w, http.StatusOK, resp); err != nil </span><span class="cov0" title="0">{
+                        log.Error("write index search response failed", slog.Any("err", err))
+                }</span>
+        }
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) error <span class="cov8" title="1">{
+        w.Header().Set("Content-Type", "application/json")
+        w.WriteHeader(status)
+
+        enc := json.NewEncoder(w)
+        enc.SetIndent("", "  ")
+
+        return enc.Encode(v)
+}</span>
+
+func writeError(w http.ResponseWriter, status int) <span class="cov8" title="1">{
+        http.Error(w, http.StatusText(status), status)
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package middleware
+
+import (
+        "net/http"
+        "strings"
+)
+
+type TokenVerifier interface {
+        Verify(token string) error
+}
+
+func Auth(next http.HandlerFunc, verifier TokenVerifier) http.HandlerFunc <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                authHeader := r.Header.Get("Authorization")
+                if authHeader == "" </span><span class="cov8" title="1">{
+                        http.Error(w, http.StatusText(http.StatusUnauthorized), http.StatusUnauthorized)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">parts := strings.SplitN(authHeader, " ", 2)
+                if len(parts) != 2 || parts[0] != "Token" </span><span class="cov8" title="1">{
+                        http.Error(w, http.StatusText(http.StatusUnauthorized), http.StatusUnauthorized)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">token := parts[1]
+                if token == "" </span><span class="cov8" title="1">{
+                        http.Error(w, http.StatusText(http.StatusUnauthorized), http.StatusUnauthorized)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">if err := verifier.Verify(token); err != nil </span><span class="cov8" title="1">{
+                        http.Error(w, http.StatusText(http.StatusUnauthorized), http.StatusUnauthorized)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">next(w, r)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package middleware
+
+import (
+        "net/http"
+        "sync"
+)
+
+type concurrencyLimiter struct {
+        semaphore chan struct{}
+}
+
+func newConcurrencyLimiter(limit int) *concurrencyLimiter <span class="cov8" title="1">{
+        return &amp;concurrencyLimiter{
+                semaphore: make(chan struct{}, limit),
+        }
+}</span>
+
+func (cl *concurrencyLimiter) acquire() bool <span class="cov8" title="1">{
+        select </span>{
+        case cl.semaphore &lt;- struct{}{}:<span class="cov8" title="1">
+                return true</span>
+        default:<span class="cov8" title="1">
+                return false</span>
+        }
+}
+
+func (cl *concurrencyLimiter) release() <span class="cov8" title="1">{
+        &lt;-cl.semaphore
+}</span>
+
+var (
+        concurrencyLimiters = make(map[int]*concurrencyLimiter)
+        limitersMutex       sync.Mutex
+)
+
+func getConcurrencyLimiter(limit int) *concurrencyLimiter <span class="cov8" title="1">{
+        limitersMutex.Lock()
+        defer limitersMutex.Unlock()
+
+        if limiter, exists := concurrencyLimiters[limit]; exists </span><span class="cov0" title="0">{
+                return limiter
+        }</span>
+
+        <span class="cov8" title="1">limiter := newConcurrencyLimiter(limit)
+        concurrencyLimiters[limit] = limiter
+        return limiter</span>
+}
+
+func Concurrency(next http.HandlerFunc, limit int) http.HandlerFunc <span class="cov8" title="1">{
+        limiter := getConcurrencyLimiter(limit)
+
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                if !limiter.acquire() </span><span class="cov8" title="1">{
+                        http.Error(w, http.StatusText(http.StatusServiceUnavailable), http.StatusServiceUnavailable)
+                        return
+                }</span>
+                <span class="cov8" title="1">defer limiter.release()
+
+                next(w, r)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package middleware
+
+import (
+        "net/http"
+        "sync"
+
+        "golang.org/x/time/rate"
+)
+
+type rateLimiter struct {
+        limiter *rate.Limiter
+}
+
+var (
+        rateLimiters = make(map[int]*rateLimiter)
+        rateMutex    sync.Mutex
+)
+
+func getRateLimiter(rps int) *rateLimiter <span class="cov8" title="1">{
+        rateMutex.Lock()
+        defer rateMutex.Unlock()
+
+        if limiter, exists := rateLimiters[rps]; exists </span><span class="cov8" title="1">{
+                return limiter
+        }</span>
+
+        <span class="cov8" title="1">burst := rps / 10
+        if burst &lt; 5 </span><span class="cov8" title="1">{
+                burst = 5
+        }</span>
+
+        <span class="cov8" title="1">if burst &gt; 50 </span><span class="cov0" title="0">{
+                burst = 50
+        }</span>
+
+        <span class="cov8" title="1">limiter := &amp;rateLimiter{
+                limiter: rate.NewLimiter(rate.Limit(rps), burst),
+        }
+
+        rateLimiters[rps] = limiter
+
+        return limiter</span>
+}
+
+func Rate(next http.HandlerFunc, rps int) http.HandlerFunc <span class="cov8" title="1">{
+        limiter := getRateLimiter(rps)
+
+        return func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                if err := limiter.limiter.Wait(r.Context()); err != nil </span><span class="cov8" title="1">{
+                        http.Error(w, http.StatusText(http.StatusTooManyRequests), http.StatusTooManyRequests)
+                        return
+                }</span>
+
+                <span class="cov8" title="1">next(w, r)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: D:/Yadro/task9/search-services/api/adapters/rest/api.go
+//
+// Generated by this command:
+//
+//        mockgen -source=D:/Yadro/task9/search-services/api/adapters/rest/api.go -destination=D:/Yadro/task9/search-services/api/adapters/rest/mock/api.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        reflect "reflect"
+
+        gomock "go.uber.org/mock/gomock"
+)
+
+// MockAuthenticator is a mock of Authenticator interface.
+type MockAuthenticator struct {
+        ctrl     *gomock.Controller
+        recorder *MockAuthenticatorMockRecorder
+        isgomock struct{}
+}
+
+// MockAuthenticatorMockRecorder is the mock recorder for MockAuthenticator.
+type MockAuthenticatorMockRecorder struct {
+        mock *MockAuthenticator
+}
+
+// NewMockAuthenticator creates a new mock instance.
+func NewMockAuthenticator(ctrl *gomock.Controller) *MockAuthenticator <span class="cov0" title="0">{
+        mock := &amp;MockAuthenticator{ctrl: ctrl}
+        mock.recorder = &amp;MockAuthenticatorMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockAuthenticator) EXPECT() *MockAuthenticatorMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Login mocks base method.
+func (m *MockAuthenticator) Login(user, password string) (string, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Login", user, password)
+        ret0, _ := ret[0].(string)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Login indicates an expected call of Login.
+func (mr *MockAuthenticatorMockRecorder) Login(user, password any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Login", reflect.TypeOf((*MockAuthenticator)(nil).Login), user, password)
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package search
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/codes"
+        "google.golang.org/grpc/credentials/insecure"
+        "google.golang.org/grpc/status"
+        "google.golang.org/protobuf/types/known/emptypb"
+
+        "yadro.com/course/api/core"
+        searchpb "yadro.com/course/proto/search"
+)
+
+type Client struct {
+        log    *slog.Logger
+        conn   *grpc.ClientConn
+        client searchpb.SearchClient
+}
+
+func NewClient(address string, log *slog.Logger) (*Client, error) <span class="cov0" title="0">{
+        conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(insecure.NewCredentials()))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("dial search service: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;Client{
+                log:    log,
+                conn:   conn,
+                client: searchpb.NewSearchClient(conn),
+        }, nil</span>
+}
+
+func (c *Client) Close() error <span class="cov0" title="0">{
+        if c.conn == nil </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov0" title="0">return c.conn.Close()</span>
+}
+
+func (c Client) Ping(ctx context.Context) error <span class="cov0" title="0">{
+        _, err := c.client.Ping(ctx, &amp;emptypb.Empty{})
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("search ping failed: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (c Client) Search(ctx context.Context, phrase string, limit int) ([]core.Comics, error) <span class="cov0" title="0">{
+        resp, err := c.client.Find(ctx, &amp;searchpb.SearchRequest{
+                Phrase: phrase,
+                Limit:  int64(limit),
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                st, ok := status.FromError(err)
+                if ok &amp;&amp; st.Code() == codes.InvalidArgument </span><span class="cov0" title="0">{
+                        return nil, core.ErrInvalidSearchQuery
+                }</span>
+
+                <span class="cov0" title="0">return nil, fmt.Errorf("search request failed: %w", err)</span>
+        }
+
+        <span class="cov0" title="0">comics := make([]core.Comics, 0, len(resp.GetComics()))
+        for _, comic := range resp.GetComics() </span><span class="cov0" title="0">{
+                comics = append(comics, core.Comics{
+                        ID:  int(comic.GetId()),
+                        URL: comic.GetUrl(),
+                })
+        }</span>
+
+        <span class="cov0" title="0">return comics, nil</span>
+}
+
+func (c Client) SearchIndex(ctx context.Context, phrase string, limit int) ([]core.Comics, error) <span class="cov0" title="0">{
+        resp, err := c.client.FindIndex(ctx, &amp;searchpb.SearchRequest{
+                Phrase: phrase,
+                Limit:  int64(limit),
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                st, ok := status.FromError(err)
+                if ok &amp;&amp; st.Code() == codes.InvalidArgument </span><span class="cov0" title="0">{
+                        return nil, core.ErrInvalidSearchQuery
+                }</span>
+
+                <span class="cov0" title="0">return nil, fmt.Errorf("index search request failed: %w", err)</span>
+        }
+
+        <span class="cov0" title="0">comics := make([]core.Comics, 0, len(resp.GetComics()))
+        for _, comic := range resp.GetComics() </span><span class="cov0" title="0">{
+                comics = append(comics, core.Comics{
+                        ID:  int(comic.GetId()),
+                        URL: comic.GetUrl(),
+                })
+        }</span>
+
+        <span class="cov0" title="0">return comics, nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package update
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/credentials/insecure"
+        "google.golang.org/grpc/status"
+        "google.golang.org/protobuf/types/known/emptypb"
+
+        "yadro.com/course/api/core"
+        updatepb "yadro.com/course/proto/update"
+)
+
+type Client struct {
+        log    *slog.Logger
+        conn   *grpc.ClientConn
+        client updatepb.UpdateClient
+}
+
+func NewClient(address string, log *slog.Logger) (*Client, error) <span class="cov0" title="0">{
+        conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(insecure.NewCredentials()))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("dial update service: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;Client{
+                client: updatepb.NewUpdateClient(conn),
+                conn:   conn,
+                log:    log,
+        }, nil</span>
+}
+
+func (c *Client) Close() error <span class="cov0" title="0">{
+        if c.conn != nil </span><span class="cov0" title="0">{
+                return c.conn.Close()
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (c Client) Ping(ctx context.Context) error <span class="cov0" title="0">{
+        _, err := c.client.Ping(ctx, &amp;emptypb.Empty{})
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("ping failed: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (c Client) Status(ctx context.Context) (core.UpdateStatus, error) <span class="cov0" title="0">{
+        resp, err := c.client.Status(ctx, &amp;emptypb.Empty{})
+        if err != nil </span><span class="cov0" title="0">{
+                st, ok := status.FromError(err)
+                if ok </span><span class="cov0" title="0">{
+                        return core.StatusUpdateUnknown, fmt.Errorf("status request failed: %s", st.Message())
+                }</span>
+
+                <span class="cov0" title="0">return core.StatusUpdateUnknown, fmt.Errorf("status request failed: %w", err)</span>
+        }
+
+        <span class="cov0" title="0">switch resp.Status </span>{
+        case updatepb.Status_STATUS_RUNNING:<span class="cov0" title="0">
+                return core.StatusUpdateRunning, nil</span>
+        case updatepb.Status_STATUS_IDLE:<span class="cov0" title="0">
+                return core.StatusUpdateIdle, nil</span>
+        default:<span class="cov0" title="0">
+                return core.StatusUpdateUnknown, nil</span>
+        }
+}
+
+func (c Client) Stats(ctx context.Context) (core.UpdateStats, error) <span class="cov0" title="0">{
+        resp, err := c.client.Stats(ctx, &amp;emptypb.Empty{})
+        if err != nil </span><span class="cov0" title="0">{
+                return core.UpdateStats{}, fmt.Errorf("stats request failed: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return core.UpdateStats{
+                WordsTotal:    int(resp.WordsTotal),
+                WordsUnique:   int(resp.WordsUnique),
+                ComicsFetched: int(resp.ComicsFetched),
+                ComicsTotal:   int(resp.ComicsTotal),
+        }, nil</span>
+}
+
+func (c Client) Update(ctx context.Context) error <span class="cov0" title="0">{
+        _, err := c.client.Update(ctx, &amp;emptypb.Empty{})
+        if err != nil </span><span class="cov0" title="0">{
+                st, ok := status.FromError(err)
+                if ok </span><span class="cov0" title="0">{
+                        if st.Code() == 6 </span><span class="cov0" title="0">{
+                                return core.ErrUpdateInProgress
+                        }</span>
+                }
+
+                <span class="cov0" title="0">return fmt.Errorf("update failed: %w", err)</span>
+        }
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (c Client) Drop(ctx context.Context) error <span class="cov0" title="0">{
+        _, err := c.client.Drop(ctx, &amp;emptypb.Empty{})
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("drop failed: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package words
+
+import (
+        "context"
+        "errors"
+        "fmt"
+        "log/slog"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/codes"
+        "google.golang.org/grpc/credentials/insecure"
+        "google.golang.org/grpc/status"
+        "google.golang.org/protobuf/types/known/emptypb"
+
+        "yadro.com/course/api/core"
+        wordspb "yadro.com/course/proto/words"
+)
+
+type Client struct {
+        targetAddress string
+        logger        *slog.Logger
+        conn          *grpc.ClientConn
+        rpc           wordspb.WordsClient
+}
+
+func NewClient(address string, logger *slog.Logger) (*Client, error) <span class="cov0" title="0">{
+        if address == "" </span><span class="cov0" title="0">{
+                return nil, errors.New("words address must not be empty")
+        }</span>
+
+        <span class="cov0" title="0">conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(insecure.NewCredentials()))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("dial words %q: %s", address, err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return &amp;Client{
+                targetAddress: address,
+                logger:        logger,
+                conn:          conn,
+                rpc:           wordspb.NewWordsClient(conn),
+        }, nil</span>
+}
+
+func (c *Client) Norm(ctx context.Context, phrase string) ([]string, error) <span class="cov0" title="0">{
+        resp, err := c.rpc.Norm(ctx, &amp;wordspb.WordsRequest{Phrase: phrase})
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, mapGrpcError(err)
+        }</span>
+
+        <span class="cov0" title="0">return resp.GetWords(), nil</span>
+}
+
+func (c *Client) Ping(ctx context.Context) error <span class="cov0" title="0">{
+        _, err := c.rpc.Ping(ctx, &amp;emptypb.Empty{})
+        if err != nil </span><span class="cov0" title="0">{
+                return mapGrpcError(err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (c *Client) Close() error <span class="cov0" title="0">{
+        if c.conn == nil </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return c.conn.Close()</span>
+}
+
+func mapGrpcError(err error) error <span class="cov0" title="0">{
+        if err == nil </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">if st, ok := status.FromError(err); ok </span><span class="cov0" title="0">{
+                switch st.Code() </span>{
+                case codes.ResourceExhausted:<span class="cov0" title="0">
+                        return core.ErrWordsOverloaded</span>
+                case codes.Unavailable:<span class="cov0" title="0">
+                        return core.ErrWordsUnavailable</span>
+                case codes.Internal:<span class="cov0" title="0">
+                        return core.ErrWordsInternal</span>
+                }
+        }
+
+        <span class="cov0" title="0">return fmt.Errorf("words rpc failed: %s", err.Error())</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package main
+
+import (
+        "context"
+        "errors"
+        "log/slog"
+        "net/http"
+        "os"
+        "os/signal"
+        "time"
+
+        "yadro.com/course/api/adapters/aaa"
+        "yadro.com/course/api/adapters/rest"
+        "yadro.com/course/api/adapters/rest/middleware"
+        "yadro.com/course/api/adapters/search"
+        "yadro.com/course/api/adapters/update"
+        "yadro.com/course/api/adapters/words"
+        "yadro.com/course/api/config"
+        "yadro.com/course/api/core"
+)
+
+func main() <span class="cov0" title="0">{
+        cfg, err := config.LoadConfig()
+        if err != nil </span><span class="cov0" title="0">{
+                slog.Error("config load error", "error", err)
+                os.Exit(1)
+        }</span>
+
+        <span class="cov0" title="0">log := mustMakeLogger(cfg.LogLevel)
+
+        log.Info("starting api gateway", "addr", cfg.HTTPConfig.Address)
+        log.Debug("debug messages are enabled")
+
+        updateClient, err := update.NewClient(cfg.UpdateAddress, log)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error("cannot init update adapter", "error", err)
+                os.Exit(1)
+        }</span>
+
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := updateClient.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error("failed to close update client", "error", err)
+                }</span>
+        }()
+
+        <span class="cov0" title="0">wordsClient, err := words.NewClient(cfg.WordsAddress, log)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error("cannot init words adapter", "error", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := wordsClient.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error("failed to close words client", "error", err)
+                }</span>
+        }()
+
+        <span class="cov0" title="0">searchClient, err := search.NewClient(cfg.SearchAddress, log)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error("cannot init search adapter", "error", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := searchClient.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error("failed to close search client", "error", err)
+                }</span>
+        }()
+
+        <span class="cov0" title="0">authService, err := aaa.New(cfg.TokenTTL, log)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error("cannot init auth service", "error", err)
+                return
+        }</span>
+
+        <span class="cov0" title="0">mux := http.NewServeMux()
+
+        pingers := map[string]core.Pinger{
+                "words":  wordsClient,
+                "update": updateClient,
+                "search": searchClient,
+        }
+
+        mux.Handle("GET /api/ping", rest.NewPingHandler(log, pingers))
+        mux.Handle("POST /api/login", rest.NewLoginHandler(log, authService))
+
+        updateHandler := rest.NewUpdateHandler(log, updateClient)
+        dropHandler := rest.NewDropHandler(log, updateClient)
+
+        mux.Handle("POST /api/db/update", middleware.Auth(updateHandler, authService))
+        mux.Handle("GET /api/db/stats", rest.NewUpdateStatsHandler(log, updateClient))
+        mux.Handle("GET /api/db/status", rest.NewUpdateStatusHandler(log, updateClient))
+        mux.Handle("DELETE /api/db", middleware.Auth(dropHandler, authService))
+
+        searchHandler := rest.NewSearchHandler(log, searchClient)
+        indexSearchHandler := rest.NewIndexSearchHandler(log, searchClient)
+
+        mux.Handle("GET /api/search", middleware.Concurrency(searchHandler, cfg.SearchConcurrency))
+        mux.Handle("GET /api/isearch", middleware.Rate(indexSearchHandler, cfg.SearchRate))
+
+        handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) </span><span class="cov0" title="0">{
+                defer func() </span><span class="cov0" title="0">{
+                        if err := recover(); err != nil </span><span class="cov0" title="0">{
+                                log.Error("panic recovered", "error", err, "path", r.URL.Path)
+                                http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+                        }</span>
+                }()
+                <span class="cov0" title="0">mux.ServeHTTP(w, r)</span>
+        })
+
+        <span class="cov0" title="0">server := http.Server{
+                Addr:              cfg.HTTPConfig.Address,
+                ReadTimeout:       cfg.HTTPConfig.Timeout,
+                ReadHeaderTimeout: cfg.HTTPConfig.Timeout,
+                WriteTimeout:      cfg.HTTPConfig.Timeout,
+                IdleTimeout:       90 * time.Second,
+                Handler:           handler,
+        }
+
+        ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+        defer stop()
+
+        go func() </span><span class="cov0" title="0">{
+                &lt;-ctx.Done()
+                log.Debug("shutting down server")
+                if err := server.Shutdown(context.Background()); err != nil </span><span class="cov0" title="0">{
+                        log.Error("erroneous shutdown", "error", err)
+                }</span>
+        }()
+
+        <span class="cov0" title="0">log.Info("server listening", "address", cfg.HTTPConfig.Address)
+        if err := server.ListenAndServe(); err != nil </span><span class="cov0" title="0">{
+                if !errors.Is(err, http.ErrServerClosed) </span><span class="cov0" title="0">{
+                        log.Error("server closed unexpectedly", "error", err)
+                        return
+                }</span>
+        }
+        <span class="cov0" title="0">log.Info("server stopped")</span>
+}
+
+func mustMakeLogger(logLevel string) *slog.Logger <span class="cov0" title="0">{
+        var lvl slog.Level
+
+        switch logLevel </span>{
+        case "DEBUG", "debug":<span class="cov0" title="0">
+                lvl = slog.LevelDebug</span>
+        case "INFO", "info":<span class="cov0" title="0">
+                lvl = slog.LevelInfo</span>
+        case "WARN", "WARNING", "warn", "warning":<span class="cov0" title="0">
+                lvl = slog.LevelWarn</span>
+        case "ERROR", "error":<span class="cov0" title="0">
+                lvl = slog.LevelError</span>
+        default:<span class="cov0" title="0">
+                lvl = slog.LevelInfo</span>
+        }
+
+        <span class="cov0" title="0">handler := slog.NewJSONHandler(os.Stdout, &amp;slog.HandlerOptions{Level: lvl})
+
+        return slog.New(handler)</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package config
+
+import (
+        "flag"
+        "fmt"
+        "time"
+
+        "github.com/ilyakaznacheev/cleanenv"
+)
+
+type HTTPConfig struct {
+        Address string        `yaml:"address" env:"API_ADDRESS" env-default:":8080"`
+        Timeout time.Duration `yaml:"timeout" env:"API_TIMEOUT" env-default:"10m"`
+}
+
+type Config struct {
+        LogLevel          string        `yaml:"log_level" env:"LOG_LEVEL" env-default:"INFO"`
+        SearchConcurrency int           `yaml:"search_concurrency" env:"SEARCH_CONCURRENCY" env-default:"10"`
+        SearchRate        int           `yaml:"search_rate" env:"SEARCH_RATE" env-default:"100"`
+        HTTPConfig        HTTPConfig    `yaml:"api_server"`
+        WordsAddress      string        `yaml:"words_address" env:"WORDS_ADDRESS" env-default:"words:8080"`
+        UpdateAddress     string        `yaml:"update_address" env:"UPDATE_ADDRESS" env-default:"update:8080"`
+        SearchAddress     string        `yaml:"search_address" env:"SEARCH_ADDRESS" env-default:"search:8080"`
+        TokenTTL          time.Duration `yaml:"token_ttl" env:"TOKEN_TTL" env-default:"2m"`
+        AdminUser         string        `yaml:"admin_user" env:"ADMIN_USER" env-default:"admin"`
+        AdminPassword     string        `yaml:"admin_password" env:"ADMIN_PASSWORD" env-default:"password"`
+}
+
+func LoadConfig() (*Config, error) <span class="cov0" title="0">{
+        var configPath string
+        flag.StringVar(&amp;configPath, "config", "", "path to config file")
+        flag.Parse()
+
+        cfg := &amp;Config{}
+
+        if configPath != "" </span><span class="cov0" title="0">{
+                if err := cleanenv.ReadConfig(configPath, cfg); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to read config file: %w", err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">if err := cleanenv.ReadEnv(cfg); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to read environment variables: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">if err := cfg.validate(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("invalid config: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return cfg, nil</span>
+}
+
+func (c *Config) validate() error <span class="cov0" title="0">{
+        if c.HTTPConfig.Address == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("api address must be set")
+        }</span>
+
+        <span class="cov0" title="0">if c.WordsAddress == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("words address must be set")
+        }</span>
+
+        <span class="cov0" title="0">if c.UpdateAddress == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("update address must be set")
+        }</span>
+
+        <span class="cov0" title="0">if c.SearchAddress == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("search address must be set")
+        }</span>
+
+        <span class="cov0" title="0">if c.SearchConcurrency &lt;= 0 </span><span class="cov0" title="0">{
+                return fmt.Errorf("search concurrency must be positive")
+        }</span>
+
+        <span class="cov0" title="0">if c.SearchRate &lt;= 0 </span><span class="cov0" title="0">{
+                return fmt.Errorf("search rate must be positive")
+        }</span>
+
+        <span class="cov0" title="0">if c.TokenTTL &lt;= 0 </span><span class="cov0" title="0">{
+                return fmt.Errorf("token TTL must be positive")
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: D:/Yadro/task9/search-services/api/core/ports.go
+//
+// Generated by this command:
+//
+//        mockgen -source=D:/Yadro/task9/search-services/api/core/ports.go -destination=D:/Yadro/task9/search-services/api/core/mock/ports.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        context "context"
+        reflect "reflect"
+
+        gomock "go.uber.org/mock/gomock"
+        core "yadro.com/course/api/core"
+)
+
+// MockNormalizer is a mock of Normalizer interface.
+type MockNormalizer struct {
+        ctrl     *gomock.Controller
+        recorder *MockNormalizerMockRecorder
+        isgomock struct{}
+}
+
+// MockNormalizerMockRecorder is the mock recorder for MockNormalizer.
+type MockNormalizerMockRecorder struct {
+        mock *MockNormalizer
+}
+
+// NewMockNormalizer creates a new mock instance.
+func NewMockNormalizer(ctrl *gomock.Controller) *MockNormalizer <span class="cov0" title="0">{
+        mock := &amp;MockNormalizer{ctrl: ctrl}
+        mock.recorder = &amp;MockNormalizerMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockNormalizer) EXPECT() *MockNormalizerMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Norm mocks base method.
+func (m *MockNormalizer) Norm(arg0 context.Context, arg1 string) ([]string, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Norm", arg0, arg1)
+        ret0, _ := ret[0].([]string)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Norm indicates an expected call of Norm.
+func (mr *MockNormalizerMockRecorder) Norm(arg0, arg1 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Norm", reflect.TypeOf((*MockNormalizer)(nil).Norm), arg0, arg1)
+}</span>
+
+// MockPinger is a mock of Pinger interface.
+type MockPinger struct {
+        ctrl     *gomock.Controller
+        recorder *MockPingerMockRecorder
+        isgomock struct{}
+}
+
+// MockPingerMockRecorder is the mock recorder for MockPinger.
+type MockPingerMockRecorder struct {
+        mock *MockPinger
+}
+
+// NewMockPinger creates a new mock instance.
+func NewMockPinger(ctrl *gomock.Controller) *MockPinger <span class="cov0" title="0">{
+        mock := &amp;MockPinger{ctrl: ctrl}
+        mock.recorder = &amp;MockPingerMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockPinger) EXPECT() *MockPingerMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Ping mocks base method.
+func (m *MockPinger) Ping(arg0 context.Context) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Ping", arg0)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Ping indicates an expected call of Ping.
+func (mr *MockPingerMockRecorder) Ping(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Ping", reflect.TypeOf((*MockPinger)(nil).Ping), arg0)
+}</span>
+
+// MockUpdater is a mock of Updater interface.
+type MockUpdater struct {
+        ctrl     *gomock.Controller
+        recorder *MockUpdaterMockRecorder
+        isgomock struct{}
+}
+
+// MockUpdaterMockRecorder is the mock recorder for MockUpdater.
+type MockUpdaterMockRecorder struct {
+        mock *MockUpdater
+}
+
+// NewMockUpdater creates a new mock instance.
+func NewMockUpdater(ctrl *gomock.Controller) *MockUpdater <span class="cov0" title="0">{
+        mock := &amp;MockUpdater{ctrl: ctrl}
+        mock.recorder = &amp;MockUpdaterMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockUpdater) EXPECT() *MockUpdaterMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Drop mocks base method.
+func (m *MockUpdater) Drop(arg0 context.Context) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Drop", arg0)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Drop indicates an expected call of Drop.
+func (mr *MockUpdaterMockRecorder) Drop(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Drop", reflect.TypeOf((*MockUpdater)(nil).Drop), arg0)
+}</span>
+
+// Stats mocks base method.
+func (m *MockUpdater) Stats(arg0 context.Context) (core.UpdateStats, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Stats", arg0)
+        ret0, _ := ret[0].(core.UpdateStats)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Stats indicates an expected call of Stats.
+func (mr *MockUpdaterMockRecorder) Stats(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Stats", reflect.TypeOf((*MockUpdater)(nil).Stats), arg0)
+}</span>
+
+// Status mocks base method.
+func (m *MockUpdater) Status(arg0 context.Context) (core.UpdateStatus, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Status", arg0)
+        ret0, _ := ret[0].(core.UpdateStatus)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Status indicates an expected call of Status.
+func (mr *MockUpdaterMockRecorder) Status(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Status", reflect.TypeOf((*MockUpdater)(nil).Status), arg0)
+}</span>
+
+// Update mocks base method.
+func (m *MockUpdater) Update(arg0 context.Context) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Update", arg0)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Update indicates an expected call of Update.
+func (mr *MockUpdaterMockRecorder) Update(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Update", reflect.TypeOf((*MockUpdater)(nil).Update), arg0)
+}</span>
+
+// MockSearcher is a mock of Searcher interface.
+type MockSearcher struct {
+        ctrl     *gomock.Controller
+        recorder *MockSearcherMockRecorder
+        isgomock struct{}
+}
+
+// MockSearcherMockRecorder is the mock recorder for MockSearcher.
+type MockSearcherMockRecorder struct {
+        mock *MockSearcher
+}
+
+// NewMockSearcher creates a new mock instance.
+func NewMockSearcher(ctrl *gomock.Controller) *MockSearcher <span class="cov0" title="0">{
+        mock := &amp;MockSearcher{ctrl: ctrl}
+        mock.recorder = &amp;MockSearcherMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockSearcher) EXPECT() *MockSearcherMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Search mocks base method.
+func (m *MockSearcher) Search(arg0 context.Context, arg1 string, arg2 int) ([]core.Comics, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Search", arg0, arg1, arg2)
+        ret0, _ := ret[0].([]core.Comics)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Search indicates an expected call of Search.
+func (mr *MockSearcherMockRecorder) Search(arg0, arg1, arg2 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Search", reflect.TypeOf((*MockSearcher)(nil).Search), arg0, arg1, arg2)
+}</span>
+
+// SearchIndex mocks base method.
+func (m *MockSearcher) SearchIndex(arg0 context.Context, arg1 string, arg2 int) ([]core.Comics, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "SearchIndex", arg0, arg1, arg2)
+        ret0, _ := ret[0].([]core.Comics)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// SearchIndex indicates an expected call of SearchIndex.
+func (mr *MockSearcherMockRecorder) SearchIndex(arg0, arg1, arg2 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SearchIndex", reflect.TypeOf((*MockSearcher)(nil).SearchIndex), arg0, arg1, arg2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package db
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+
+        "github.com/jackc/pgx/v5/pgxpool"
+
+        "yadro.com/course/search/core"
+)
+
+type Storage struct {
+        log  *slog.Logger
+        pool *pgxpool.Pool
+}
+
+func New(log *slog.Logger, address string) (*Storage, error) <span class="cov0" title="0">{
+        if address == "" </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("db address must be set")
+        }</span>
+
+        <span class="cov0" title="0">pool, err := pgxpool.New(context.Background(), address)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("create pgx pool: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;Storage{
+                log:  log,
+                pool: pool,
+        }, nil</span>
+}
+
+func (s *Storage) Close() <span class="cov0" title="0">{
+        s.pool.Close()
+}</span>
+
+func (s *Storage) Search(ctx context.Context, words []string, limit int) ([]core.Comic, error) <span class="cov0" title="0">{
+        rows, err := s.pool.Query(ctx, `
+                SELECT c.id, c.url, COUNT(*) as score
+                FROM words w
+                JOIN comics c ON c.id = w.comic_id
+                WHERE w.word = ANY($1)
+                GROUP BY c.id, c.url
+                ORDER BY score DESC, c.id ASC
+                LIMIT $2
+        `, words, limit)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("query comics: %w", err)
+        }</span>
+        <span class="cov0" title="0">defer rows.Close()
+
+        var comics []core.Comic
+        for rows.Next() </span><span class="cov0" title="0">{
+                var comic core.Comic
+                var score int
+                if err := rows.Scan(&amp;comic.ID, &amp;comic.URL, &amp;score); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("scan row: %w", err)
+                }</span>
+
+                <span class="cov0" title="0">comics = append(comics, comic)</span>
+        }
+
+        <span class="cov0" title="0">if err := rows.Err(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("rows error: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return comics, nil</span>
+}
+
+func (s *Storage) GetAllWords(ctx context.Context) (map[string]map[int]int, error) <span class="cov0" title="0">{
+        rows, err := s.pool.Query(ctx, `
+                SELECT w.word, w.comic_id
+                FROM words w
+                JOIN comics c ON c.id = w.comic_id
+                ORDER BY w.word, w.comic_id
+        `)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("query words: %w", err)
+        }</span>
+        <span class="cov0" title="0">defer rows.Close()
+
+        index := make(map[string]map[int]int)
+
+        for rows.Next() </span><span class="cov0" title="0">{
+                var word string
+                var comicID int
+
+                if err := rows.Scan(&amp;word, &amp;comicID); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("scan row: %w", err)
+                }</span>
+
+                <span class="cov0" title="0">if index[word] == nil </span><span class="cov0" title="0">{
+                        index[word] = make(map[int]int)
+                }</span>
+
+                <span class="cov0" title="0">index[word][comicID]++</span>
+        }
+
+        <span class="cov0" title="0">if err := rows.Err(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("rows error: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return index, nil</span>
+}
+
+func (s *Storage) GetComics(ctx context.Context, ids []int) (map[int]string, error) <span class="cov0" title="0">{
+        if len(ids) == 0 </span><span class="cov0" title="0">{
+                return make(map[int]string), nil
+        }</span>
+
+        <span class="cov0" title="0">rows, err := s.pool.Query(ctx, `
+                SELECT id, url
+                FROM comics
+                WHERE id = ANY($1)
+        `, ids)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("query comics: %w", err)
+        }</span>
+        <span class="cov0" title="0">defer rows.Close()
+
+        urls := make(map[int]string)
+        for rows.Next() </span><span class="cov0" title="0">{
+                var id int
+                var url string
+
+                if err := rows.Scan(&amp;id, &amp;url); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("scan row: %w", err)
+                }</span>
+
+                <span class="cov0" title="0">urls[id] = url</span>
+        }
+
+        <span class="cov0" title="0">if err := rows.Err(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("rows error: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return urls, nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package grpc
+
+import (
+        "context"
+        "errors"
+
+        "google.golang.org/grpc/codes"
+        grpcstatus "google.golang.org/grpc/status"
+        "google.golang.org/protobuf/types/known/emptypb"
+
+        searchpb "yadro.com/course/proto/search"
+        "yadro.com/course/search/core"
+)
+
+type Server struct {
+        searchpb.UnimplementedSearchServer
+        service core.Searcher
+}
+
+func NewServer(service core.Searcher) *Server <span class="cov8" title="1">{
+        return &amp;Server{service: service}
+}</span>
+
+func (s *Server) Ping(context.Context, *emptypb.Empty) (*emptypb.Empty, error) <span class="cov8" title="1">{
+        return &amp;emptypb.Empty{}, nil
+}</span>
+
+func (s *Server) Find(ctx context.Context, req *searchpb.SearchRequest) (*searchpb.SearchReply, error) <span class="cov8" title="1">{
+        comics, err := s.service.Search(ctx, req.GetPhrase(), int(req.GetLimit()))
+        if err != nil </span><span class="cov8" title="1">{
+                switch </span>{
+                case errors.Is(err, core.ErrEmptyPhrase),
+                        errors.Is(err, core.ErrNoSearchTerms),
+                        errors.Is(err, core.ErrTooManyRequests):<span class="cov8" title="1">
+                        return nil, grpcstatus.Error(codes.InvalidArgument, err.Error())</span>
+                default:<span class="cov8" title="1">
+                        return nil, grpcstatus.Error(codes.Internal, err.Error())</span>
+                }
+        }
+
+        <span class="cov8" title="1">reply := &amp;searchpb.SearchReply{
+                Comics: make([]*searchpb.Comic, 0, len(comics)),
+                Total:  int64(len(comics)),
+        }
+
+        for _, comic := range comics </span><span class="cov8" title="1">{
+                reply.Comics = append(reply.Comics, &amp;searchpb.Comic{
+                        Id:  int64(comic.ID),
+                        Url: comic.URL,
+                })
+        }</span>
+
+        <span class="cov8" title="1">return reply, nil</span>
+}
+
+func (s *Server) FindIndex(ctx context.Context, req *searchpb.SearchRequest) (*searchpb.SearchReply, error) <span class="cov8" title="1">{
+        comics, err := s.service.SearchIndex(ctx, req.GetPhrase(), int(req.GetLimit()))
+        if err != nil </span><span class="cov8" title="1">{
+                switch </span>{
+                case errors.Is(err, core.ErrEmptyPhrase),
+                        errors.Is(err, core.ErrNoSearchTerms),
+                        errors.Is(err, core.ErrTooManyRequests):<span class="cov8" title="1">
+                        return nil, grpcstatus.Error(codes.InvalidArgument, err.Error())</span>
+                default:<span class="cov8" title="1">
+                        return nil, grpcstatus.Error(codes.Internal, err.Error())</span>
+                }
+        }
+
+        <span class="cov8" title="1">reply := &amp;searchpb.SearchReply{
+                Comics: make([]*searchpb.Comic, 0, len(comics)),
+                Total:  int64(len(comics)),
+        }
+
+        for _, comic := range comics </span><span class="cov8" title="1">{
+                reply.Comics = append(reply.Comics, &amp;searchpb.Comic{
+                        Id:  int64(comic.ID),
+                        Url: comic.URL,
+                })
+        }</span>
+
+        <span class="cov8" title="1">return reply, nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package initiator
+
+import (
+        "context"
+        "log/slog"
+        "time"
+
+        "yadro.com/course/search/core"
+)
+
+type Initiator struct {
+        log      *slog.Logger
+        service  core.IndexBuilder
+        interval time.Duration
+}
+
+func New(log *slog.Logger, service core.IndexBuilder, interval time.Duration) *Initiator <span class="cov8" title="1">{
+        return &amp;Initiator{
+                log:      log,
+                service:  service,
+                interval: interval,
+        }
+}</span>
+
+func (i *Initiator) Start(ctx context.Context) <span class="cov8" title="1">{
+        i.log.Info("building index on startup")
+        if err := i.service.BuildIndex(ctx); err != nil </span><span class="cov8" title="1">{
+                i.log.Error("failed to build index on startup", slog.Any("err", err))
+        }</span> else<span class="cov8" title="1"> {
+                i.log.Info("index built successfully on startup")
+        }</span>
+
+        <span class="cov8" title="1">ticker := time.NewTicker(i.interval)
+        defer ticker.Stop()
+
+        for </span><span class="cov8" title="1">{
+                select </span>{
+                case &lt;-ctx.Done():<span class="cov8" title="1">
+                        i.log.Info("stopping index initiator")
+                        return</span>
+                case &lt;-ticker.C:<span class="cov8" title="1">
+                        i.log.Info("building index on timer", slog.Duration("interval", i.interval))
+                        if err := i.service.BuildIndex(ctx); err != nil </span><span class="cov0" title="0">{
+                                i.log.Error("failed to build index", slog.Any("err", err))
+                        }</span> else<span class="cov8" title="1"> {
+                                i.log.Info("index built successfully")
+                        }</span>
+                }
+        }
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package nats
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+
+        "github.com/nats-io/nats.go"
+)
+
+const (
+        TopicDBUpdated = "xkcd.db.updated"
+        TopicDBDropped = "xkcd.db.dropped"
+)
+
+type Subscriber struct {
+        conn     *nats.Conn
+        log      *slog.Logger
+        onUpdate func(ctx context.Context) error
+        onDrop   func(ctx context.Context) error
+}
+
+func NewSubscriber(address string, log *slog.Logger, onUpdate, onDrop func(ctx context.Context) error) (*Subscriber, error) <span class="cov0" title="0">{
+        if address == "" </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("broker address must be set")
+        }</span>
+
+        <span class="cov0" title="0">conn, err := nats.Connect(address)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to connect to NATS: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">log.Info("connected to NATS broker", "address", address)
+
+        sub := &amp;Subscriber{
+                conn:     conn,
+                log:      log,
+                onUpdate: onUpdate,
+                onDrop:   onDrop,
+        }
+
+        _, err = conn.Subscribe(TopicDBUpdated, func(msg *nats.Msg) </span><span class="cov0" title="0">{
+                log.Info("received DB updated event", "topic", TopicDBUpdated)
+                if sub.onUpdate != nil </span><span class="cov0" title="0">{
+                        if err := sub.onUpdate(context.Background()); err != nil </span><span class="cov0" title="0">{
+                                log.Error("failed to handle DB updated event", "error", err)
+                        }</span>
+                }
+        })
+
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                conn.Close()
+                return nil, fmt.Errorf("failed to subscribe to %s: %w", TopicDBUpdated, err)
+        }</span>
+
+        <span class="cov0" title="0">_, err = conn.Subscribe(TopicDBDropped, func(msg *nats.Msg) </span><span class="cov0" title="0">{
+                log.Info("received DB dropped event", "topic", TopicDBDropped)
+                if sub.onDrop != nil </span><span class="cov0" title="0">{
+                        if err := sub.onDrop(context.Background()); err != nil </span><span class="cov0" title="0">{
+                                log.Error("failed to handle DB dropped event", "error", err)
+                        }</span>
+                }
+        })
+
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                conn.Close()
+                return nil, fmt.Errorf("failed to subscribe to %s: %w", TopicDBDropped, err)
+        }</span>
+
+        <span class="cov0" title="0">log.Info("subscribed to NATS topics", "topics", []string{TopicDBUpdated, TopicDBDropped})
+
+        return sub, nil</span>
+}
+
+func (s *Subscriber) Close() error <span class="cov0" title="0">{
+        if s.conn != nil </span><span class="cov0" title="0">{
+                s.conn.Close()
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package words
+
+import (
+        "context"
+        "fmt"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/credentials/insecure"
+        "google.golang.org/grpc/status"
+
+        wordspb "yadro.com/course/proto/words"
+)
+
+type Client struct {
+        conn   *grpc.ClientConn
+        client wordspb.WordsClient
+}
+
+func NewClient(address string) (*Client, error) <span class="cov0" title="0">{
+        if address == "" </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("words address must be set")
+        }</span>
+
+        <span class="cov0" title="0">conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(insecure.NewCredentials()))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("dial words service: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return &amp;Client{
+                conn:   conn,
+                client: wordspb.NewWordsClient(conn),
+        }, nil</span>
+}
+
+func (c *Client) Close() error <span class="cov0" title="0">{
+        if c.conn == nil </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov0" title="0">return c.conn.Close()</span>
+}
+
+func (c *Client) Norm(ctx context.Context, phrase string) ([]string, error) <span class="cov0" title="0">{
+        resp, err := c.client.Norm(ctx, &amp;wordspb.WordsRequest{Phrase: phrase})
+        if err != nil </span><span class="cov0" title="0">{
+                st, ok := status.FromError(err)
+                if ok </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("words normalization failed: %s", st.Message())
+                }</span>
+                <span class="cov0" title="0">return nil, fmt.Errorf("words normalization failed: %w", err)</span>
+        }
+
+        <span class="cov0" title="0">return resp.GetWords(), nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package main
+
+import (
+        "context"
+        "errors"
+        "log/slog"
+        "net"
+        "os"
+        "os/signal"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/reflection"
+
+        searchpb "yadro.com/course/proto/search"
+        "yadro.com/course/search/adapters/db"
+        searchgrpc "yadro.com/course/search/adapters/grpc"
+        "yadro.com/course/search/adapters/initiator"
+        natsadapter "yadro.com/course/search/adapters/nats"
+        "yadro.com/course/search/adapters/words"
+        "yadro.com/course/search/config"
+        "yadro.com/course/search/core"
+)
+
+func main() <span class="cov0" title="0">{
+        cfg, err := config.Load()
+        if err != nil </span><span class="cov0" title="0">{
+                _, _ = os.Stderr.WriteString("config load error: " + err.Error() + "\n")
+                os.Exit(1)
+        }</span>
+
+        <span class="cov0" title="0">log := mustMakeLogger(cfg.LogLevel)
+
+        if err := run(cfg, log); err != nil </span><span class="cov0" title="0">{
+                log.Error("search service failed", slog.Any("err", err))
+                os.Exit(1)
+        }</span>
+}
+
+func run(cfg config.Config, log *slog.Logger) error <span class="cov0" title="0">{
+        log.Info("starting search service", slog.String("addr", cfg.Address))
+
+        storage, err := db.New(log, cfg.DBAddress)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov0" title="0">defer storage.Close()
+
+        wordsClient, err := words.NewClient(cfg.WordsAddress)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := wordsClient.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Warn("failed to close words client", slog.Any("err", err))
+                }</span>
+        }()
+
+        <span class="cov0" title="0">service, err := core.NewService(log, storage, wordsClient, cfg.DefaultLimit, cfg.MaxLimit)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+        defer stop()
+
+        indexInitiator := initiator.New(log, service, cfg.IndexTTL)
+        go indexInitiator.Start(ctx)
+
+        if cfg.BrokerAddress != "" </span><span class="cov0" title="0">{
+                subscriber, err := natsadapter.NewSubscriber(
+                        cfg.BrokerAddress,
+                        log,
+                        func(ctx context.Context) error </span><span class="cov0" title="0">{
+                                log.Info("rebuilding index due to DB update event")
+                                return service.BuildIndex(ctx)
+                        }</span>,
+                        func(ctx context.Context) error <span class="cov0" title="0">{
+                                log.Info("resetting index due to DB drop event")
+                                return service.BuildIndex(ctx)
+                        }</span>,
+                )
+
+                <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+
+                <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                        if err := subscriber.Close(); err != nil </span><span class="cov0" title="0">{
+                                log.Warn("failed to close NATS subscriber", slog.Any("err", err))
+                        }</span>
+                }()
+        }
+
+        <span class="cov0" title="0">listener, err := net.Listen("tcp", cfg.Address)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">server := grpc.NewServer()
+
+        searchpb.RegisterSearchServer(server, searchgrpc.NewServer(service))
+        reflection.Register(server)
+
+        go func() </span><span class="cov0" title="0">{
+                &lt;-ctx.Done()
+                log.Info("shutting down search service")
+                server.GracefulStop()
+        }</span>()
+
+        <span class="cov0" title="0">if err := server.Serve(listener); err != nil &amp;&amp; !errors.Is(err, grpc.ErrServerStopped) </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func mustMakeLogger(level string) *slog.Logger <span class="cov0" title="0">{
+        var lvl slog.Level
+
+        switch level </span>{
+        case "DEBUG", "debug":<span class="cov0" title="0">
+                lvl = slog.LevelDebug</span>
+        case "INFO", "info":<span class="cov0" title="0">
+                lvl = slog.LevelInfo</span>
+        case "WARN", "warning", "WARNing":<span class="cov0" title="0">
+                lvl = slog.LevelWarn</span>
+        case "ERROR", "error":<span class="cov0" title="0">
+                lvl = slog.LevelError</span>
+        default:<span class="cov0" title="0">
+                lvl = slog.LevelInfo</span>
+        }
+
+        <span class="cov0" title="0">return slog.New(slog.NewJSONHandler(os.Stdout, &amp;slog.HandlerOptions{Level: lvl}))</span>
+}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package config
+
+import (
+        "flag"
+        "fmt"
+        "time"
+
+        "github.com/ilyakaznacheev/cleanenv"
+)
+
+type Config struct {
+        LogLevel     string        `yaml:"log_level" env:"LOG_LEVEL" env-default:"INFO"`
+        Address      string        `yaml:"search_address" env:"SEARCH_ADDRESS" env-default:":8080"`
+        DBAddress    string        `yaml:"db_address" env:"DB_ADDRESS"`
+        WordsAddress string        `yaml:"words_address" env:"WORDS_ADDRESS"`
+        BrokerAddress string       `yaml:"broker_address" env:"BROKER_ADDRESS"`
+        IndexTTL     time.Duration `yaml:"index_ttl" env:"INDEX_TTL" env-default:"20s"`
+        DefaultLimit int           `yaml:"default_limit" env:"SEARCH_DEFAULT_LIMIT" env-default:"10"`
+        MaxLimit     int           `yaml:"max_limit" env:"SEARCH_MAX_LIMIT" env-default:"50"`
+}
+
+func (c Config) validate() error <span class="cov0" title="0">{
+        switch </span>{
+        case c.Address == "":<span class="cov0" title="0">
+                return fmt.Errorf("search address must be set")</span>
+        case c.DBAddress == "":<span class="cov0" title="0">
+                return fmt.Errorf("db address must be set")</span>
+        case c.WordsAddress == "":<span class="cov0" title="0">
+                return fmt.Errorf("words address must be set")</span>
+        case c.DefaultLimit &lt;= 0:<span class="cov0" title="0">
+                return fmt.Errorf("default limit must be positive")</span>
+        case c.MaxLimit &gt; 0 &amp;&amp; c.DefaultLimit &gt; c.MaxLimit:<span class="cov0" title="0">
+                return fmt.Errorf("default limit cannot exceed max limit")</span>
+        case c.IndexTTL &lt;= 0:<span class="cov0" title="0">
+                return fmt.Errorf("index TTL must be positive")</span>
+        default:<span class="cov0" title="0">
+                return nil</span>
+        }
+}
+
+func Load() (Config, error) <span class="cov0" title="0">{
+        var path string
+        flag.StringVar(&amp;path, "config", "", "path to config file")
+        flag.Parse()
+
+        var cfg Config
+        if path != "" </span><span class="cov0" title="0">{
+                if err := cleanenv.ReadConfig(path, &amp;cfg); err != nil </span><span class="cov0" title="0">{
+                        return Config{}, fmt.Errorf("read config: %w", err)
+                }</span>
+        } else<span class="cov0" title="0"> {
+                if err := cleanenv.ReadEnv(&amp;cfg); err != nil </span><span class="cov0" title="0">{
+                        return Config{}, fmt.Errorf("read env: %w", err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">if err := cfg.validate(); err != nil </span><span class="cov0" title="0">{
+                return Config{}, err
+        }</span>
+
+        <span class="cov0" title="0">return cfg, nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: D:/Yadro/task9/search-services/search/core/ports.go
+//
+// Generated by this command:
+//
+//        mockgen -source=D:/Yadro/task9/search-services/search/core/ports.go -destination=D:/Yadro/task9/search-services/search/core/mock/ports.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        context "context"
+        reflect "reflect"
+
+        gomock "go.uber.org/mock/gomock"
+        core "yadro.com/course/search/core"
+)
+
+// MockSearcher is a mock of Searcher interface.
+type MockSearcher struct {
+        ctrl     *gomock.Controller
+        recorder *MockSearcherMockRecorder
+        isgomock struct{}
+}
+
+// MockSearcherMockRecorder is the mock recorder for MockSearcher.
+type MockSearcherMockRecorder struct {
+        mock *MockSearcher
+}
+
+// NewMockSearcher creates a new mock instance.
+func NewMockSearcher(ctrl *gomock.Controller) *MockSearcher <span class="cov0" title="0">{
+        mock := &amp;MockSearcher{ctrl: ctrl}
+        mock.recorder = &amp;MockSearcherMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockSearcher) EXPECT() *MockSearcherMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Search mocks base method.
+func (m *MockSearcher) Search(ctx context.Context, phrase string, limit int) ([]core.Comic, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Search", ctx, phrase, limit)
+        ret0, _ := ret[0].([]core.Comic)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Search indicates an expected call of Search.
+func (mr *MockSearcherMockRecorder) Search(ctx, phrase, limit any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Search", reflect.TypeOf((*MockSearcher)(nil).Search), ctx, phrase, limit)
+}</span>
+
+// SearchIndex mocks base method.
+func (m *MockSearcher) SearchIndex(ctx context.Context, phrase string, limit int) ([]core.Comic, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "SearchIndex", ctx, phrase, limit)
+        ret0, _ := ret[0].([]core.Comic)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// SearchIndex indicates an expected call of SearchIndex.
+func (mr *MockSearcherMockRecorder) SearchIndex(ctx, phrase, limit any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SearchIndex", reflect.TypeOf((*MockSearcher)(nil).SearchIndex), ctx, phrase, limit)
+}</span>
+
+// MockDB is a mock of DB interface.
+type MockDB struct {
+        ctrl     *gomock.Controller
+        recorder *MockDBMockRecorder
+        isgomock struct{}
+}
+
+// MockDBMockRecorder is the mock recorder for MockDB.
+type MockDBMockRecorder struct {
+        mock *MockDB
+}
+
+// NewMockDB creates a new mock instance.
+func NewMockDB(ctrl *gomock.Controller) *MockDB <span class="cov0" title="0">{
+        mock := &amp;MockDB{ctrl: ctrl}
+        mock.recorder = &amp;MockDBMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockDB) EXPECT() *MockDBMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// GetAllWords mocks base method.
+func (m *MockDB) GetAllWords(ctx context.Context) (map[string]map[int]int, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetAllWords", ctx)
+        ret0, _ := ret[0].(map[string]map[int]int)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetAllWords indicates an expected call of GetAllWords.
+func (mr *MockDBMockRecorder) GetAllWords(ctx any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllWords", reflect.TypeOf((*MockDB)(nil).GetAllWords), ctx)
+}</span>
+
+// GetComics mocks base method.
+func (m *MockDB) GetComics(ctx context.Context, ids []int) (map[int]string, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetComics", ctx, ids)
+        ret0, _ := ret[0].(map[int]string)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetComics indicates an expected call of GetComics.
+func (mr *MockDBMockRecorder) GetComics(ctx, ids any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetComics", reflect.TypeOf((*MockDB)(nil).GetComics), ctx, ids)
+}</span>
+
+// Search mocks base method.
+func (m *MockDB) Search(ctx context.Context, words []string, limit int) ([]core.Comic, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Search", ctx, words, limit)
+        ret0, _ := ret[0].([]core.Comic)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Search indicates an expected call of Search.
+func (mr *MockDBMockRecorder) Search(ctx, words, limit any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Search", reflect.TypeOf((*MockDB)(nil).Search), ctx, words, limit)
+}</span>
+
+// MockWords is a mock of Words interface.
+type MockWords struct {
+        ctrl     *gomock.Controller
+        recorder *MockWordsMockRecorder
+        isgomock struct{}
+}
+
+// MockWordsMockRecorder is the mock recorder for MockWords.
+type MockWordsMockRecorder struct {
+        mock *MockWords
+}
+
+// NewMockWords creates a new mock instance.
+func NewMockWords(ctrl *gomock.Controller) *MockWords <span class="cov0" title="0">{
+        mock := &amp;MockWords{ctrl: ctrl}
+        mock.recorder = &amp;MockWordsMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockWords) EXPECT() *MockWordsMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Norm mocks base method.
+func (m *MockWords) Norm(ctx context.Context, phrase string) ([]string, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Norm", ctx, phrase)
+        ret0, _ := ret[0].([]string)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Norm indicates an expected call of Norm.
+func (mr *MockWordsMockRecorder) Norm(ctx, phrase any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Norm", reflect.TypeOf((*MockWords)(nil).Norm), ctx, phrase)
+}</span>
+
+// MockIndexBuilder is a mock of IndexBuilder interface.
+type MockIndexBuilder struct {
+        ctrl     *gomock.Controller
+        recorder *MockIndexBuilderMockRecorder
+        isgomock struct{}
+}
+
+// MockIndexBuilderMockRecorder is the mock recorder for MockIndexBuilder.
+type MockIndexBuilderMockRecorder struct {
+        mock *MockIndexBuilder
+}
+
+// NewMockIndexBuilder creates a new mock instance.
+func NewMockIndexBuilder(ctrl *gomock.Controller) *MockIndexBuilder <span class="cov0" title="0">{
+        mock := &amp;MockIndexBuilder{ctrl: ctrl}
+        mock.recorder = &amp;MockIndexBuilderMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockIndexBuilder) EXPECT() *MockIndexBuilderMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// BuildIndex mocks base method.
+func (m *MockIndexBuilder) BuildIndex(ctx context.Context) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "BuildIndex", ctx)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// BuildIndex indicates an expected call of BuildIndex.
+func (mr *MockIndexBuilderMockRecorder) BuildIndex(ctx any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BuildIndex", reflect.TypeOf((*MockIndexBuilder)(nil).BuildIndex), ctx)
+}</span>
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package core
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+        "sort"
+        "strings"
+        "sync"
+)
+
+type Service struct {
+        log          *slog.Logger
+        db           DB
+        words        Words
+        defaultLimit int
+        maxLimit     int
+
+        mu    sync.RWMutex
+        index map[string]map[int]int
+}
+
+var _ Searcher = (*Service)(nil)
+var _ IndexBuilder = (*Service)(nil)
+
+func NewService(log *slog.Logger, db DB, words Words, defaultLimit, maxLimit int) (*Service, error) <span class="cov8" title="1">{
+        switch </span>{
+        case log == nil:<span class="cov8" title="1">
+                return nil, fmt.Errorf("logger must not be nil")</span>
+        case db == nil:<span class="cov8" title="1">
+                return nil, fmt.Errorf("db adapter must not be nil")</span>
+        case words == nil:<span class="cov8" title="1">
+                return nil, fmt.Errorf("words adapter must not be nil")</span>
+        case defaultLimit &lt;= 0:<span class="cov8" title="1">
+                return nil, fmt.Errorf("default limit must be positive")</span>
+        case maxLimit &gt; 0 &amp;&amp; defaultLimit &gt; maxLimit:<span class="cov8" title="1">
+                return nil, fmt.Errorf("default limit must not exceed max limit")</span>
+        }
+
+        <span class="cov8" title="1">return &amp;Service{
+                log:          log,
+                db:           db,
+                words:        words,
+                defaultLimit: defaultLimit,
+                maxLimit:     maxLimit,
+                index:        make(map[string]map[int]int),
+        }, nil</span>
+}
+
+func (s *Service) Search(ctx context.Context, phrase string, limit int) ([]Comic, error) <span class="cov8" title="1">{
+        phrase = strings.TrimSpace(phrase)
+        if phrase == "" </span><span class="cov8" title="1">{
+                return nil, ErrEmptyPhrase
+        }</span>
+
+        <span class="cov8" title="1">if limit &lt;= 0 </span><span class="cov8" title="1">{
+                limit = s.defaultLimit
+        }</span>
+
+        <span class="cov8" title="1">if s.maxLimit &gt; 0 &amp;&amp; limit &gt; s.maxLimit </span><span class="cov8" title="1">{
+                return nil, ErrTooManyRequests
+        }</span>
+
+        <span class="cov8" title="1">words, err := s.words.Norm(ctx, phrase)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("normalize phrase: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if len(words) == 0 </span><span class="cov8" title="1">{
+                return nil, ErrNoSearchTerms
+        }</span>
+
+        <span class="cov8" title="1">comics, err := s.db.Search(ctx, words, limit)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("search comics: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return comics, nil</span>
+}
+
+func (s *Service) SearchIndex(ctx context.Context, phrase string, limit int) ([]Comic, error) <span class="cov8" title="1">{
+        phrase = strings.TrimSpace(phrase)
+        if phrase == "" </span><span class="cov8" title="1">{
+                return nil, ErrEmptyPhrase
+        }</span>
+
+        <span class="cov8" title="1">if limit &lt;= 0 </span><span class="cov8" title="1">{
+                limit = s.defaultLimit
+        }</span>
+
+        <span class="cov8" title="1">if s.maxLimit &gt; 0 &amp;&amp; limit &gt; s.maxLimit </span><span class="cov8" title="1">{
+                return nil, ErrTooManyRequests
+        }</span>
+
+        <span class="cov8" title="1">words, err := s.words.Norm(ctx, phrase)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("normalize phrase: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">if len(words) == 0 </span><span class="cov8" title="1">{
+                return nil, ErrNoSearchTerms
+        }</span>
+
+        <span class="cov8" title="1">s.mu.RLock()
+        defer s.mu.RUnlock()
+
+        scores := make(map[int]int)
+        for _, word := range words </span><span class="cov8" title="1">{
+                if comics, exists := s.index[word]; exists </span><span class="cov8" title="1">{
+                        for comicID, count := range comics </span><span class="cov8" title="1">{
+                                scores[comicID] += count
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">if len(scores) == 0 </span><span class="cov8" title="1">{
+                return []Comic{}, nil
+        }</span>
+
+        <span class="cov8" title="1">comicIDs := make([]int, 0, len(scores))
+        for comicID := range scores </span><span class="cov8" title="1">{
+                comicIDs = append(comicIDs, comicID)
+        }</span>
+
+        <span class="cov8" title="1">urls, err := s.db.GetComics(ctx, comicIDs)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("get comics: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">type scoredComic struct {
+                comic Comic
+                score int
+        }
+
+        scoredComics := make([]scoredComic, 0, len(scores))
+        for comicID, score := range scores </span><span class="cov8" title="1">{
+                if url, exists := urls[comicID]; exists </span><span class="cov8" title="1">{
+                        scoredComics = append(scoredComics, scoredComic{
+                                comic: Comic{ID: comicID, URL: url},
+                                score: score,
+                        })
+                }</span>
+        }
+
+        <span class="cov8" title="1">sort.Slice(scoredComics, func(i, j int) bool </span><span class="cov8" title="1">{
+                if scoredComics[i].score != scoredComics[j].score </span><span class="cov8" title="1">{
+                        return scoredComics[i].score &gt; scoredComics[j].score
+                }</span>
+
+                <span class="cov0" title="0">return scoredComics[i].comic.ID &lt; scoredComics[j].comic.ID</span>
+        })
+
+        <span class="cov8" title="1">result := make([]Comic, 0, limit)
+        for i := 0; i &lt; len(scoredComics) &amp;&amp; i &lt; limit; i++ </span><span class="cov8" title="1">{
+                result = append(result, scoredComics[i].comic)
+        }</span>
+
+        <span class="cov8" title="1">return result, nil</span>
+}
+
+func (s *Service) BuildIndex(ctx context.Context) error <span class="cov8" title="1">{
+        s.log.Info("building index")
+
+        index, err := s.db.GetAllWords(ctx)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("get all words from DB: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">s.mu.Lock()
+        s.index = index
+        s.mu.Unlock()
+
+        s.log.Info("index built", slog.Int("words", len(index)))
+
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package db
+
+import (
+        "database/sql"
+        "embed"
+
+        "github.com/golang-migrate/migrate/v4"
+        "github.com/golang-migrate/migrate/v4/database/pgx"
+        "github.com/golang-migrate/migrate/v4/source/iofs"
+        _ "github.com/jackc/pgx/v5/stdlib"
+)
+
+//go:embed migrations/*.sql
+var migrationFiles embed.FS
+
+func (db *DB) Migrate() error <span class="cov0" title="0">{
+        db.log.Debug("running migration")
+
+        files, err := iofs.New(migrationFiles, "migrations")
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">config := db.pool.Config()
+        connStr := config.ConnString()
+        sqlDB, err := sql.Open("pgx", connStr)
+
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := sqlDB.Close(); err != nil </span><span class="cov0" title="0">{
+                        db.log.Error("Failed to close SQL database:", "error", err)
+                }</span>
+        }()
+
+        <span class="cov0" title="0">driver, err := pgx.WithInstance(sqlDB, &amp;pgx.Config{})
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">m, err := migrate.NewWithInstance("iofs", files, "pgx", driver)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">err = m.Up()
+
+        if err != nil </span><span class="cov0" title="0">{
+                if err != migrate.ErrNoChange </span><span class="cov0" title="0">{
+                        db.log.Error("migration failed", "error", err)
+                        return err
+                }</span>
+
+                <span class="cov0" title="0">db.log.Debug("migration did not change anything")</span>
+        }
+
+        <span class="cov0" title="0">db.log.Debug("migration finished")
+
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package db
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+
+        "github.com/jackc/pgx/v5/pgxpool"
+
+        "yadro.com/course/update/adapters/db/tx"
+        "yadro.com/course/update/core"
+)
+
+type DB struct {
+        log        *slog.Logger
+        pool       *pgxpool.Pool
+        ctxManager tx.CtxManager
+        txManager  tx.TxManager
+}
+
+func New(log *slog.Logger, address string) (*DB, error) <span class="cov0" title="0">{
+        pool, err := pgxpool.New(context.Background(), address)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error("connection problem", "address", address, "error", err)
+                return nil, fmt.Errorf("failed to create connection pool: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">ctxManager := tx.NewCtxManager(pool)
+        txManager := tx.NewTxManager(ctxManager, log)
+
+        return &amp;DB{
+                log:        log,
+                pool:       pool,
+                ctxManager: ctxManager,
+                txManager:  txManager,
+        }, nil</span>
+}
+
+func (db *DB) Add(ctx context.Context, comics core.Comics) error <span class="cov0" title="0">{
+        return db.txManager.Do(ctx, func(txCtx context.Context) error </span><span class="cov0" title="0">{
+                tx, err := db.ctxManager.FromContext(txCtx)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("get transaction from context: %s", err.Error())
+                }</span>
+
+                <span class="cov0" title="0">_, err = tx.Raw().Exec(txCtx, `
+                        INSERT INTO comics (id, url, title, safe_title, transcript, alt) 
+                        VALUES ($1, $2, $3, $4, $5, $6)
+                        ON CONFLICT (id) DO UPDATE 
+                        SET url = EXCLUDED.url,
+                            title = EXCLUDED.title,
+                            safe_title = EXCLUDED.safe_title,
+                            transcript = EXCLUDED.transcript,
+                            alt = EXCLUDED.alt
+                `, comics.ID, comics.URL, comics.Title, comics.SafeTitle, comics.Transcript, comics.Alt)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("insert comic: %s", err.Error())
+                }</span>
+
+                <span class="cov0" title="0">if len(comics.Words) &gt; 0 </span><span class="cov0" title="0">{
+                        for _, word := range comics.Words </span><span class="cov0" title="0">{
+                                if word == "" </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+
+                                <span class="cov0" title="0">_, err = tx.Raw().Exec(txCtx, `
+                                        INSERT INTO words (word, comic_id) 
+                                        VALUES ($1, $2)
+                                        ON CONFLICT (word, comic_id) DO NOTHING
+                                `, word, comics.ID)
+                                if err != nil </span><span class="cov0" title="0">{
+                                        return fmt.Errorf("insert word: %s", err.Error())
+                                }</span>
+                        }
+                }
+
+                <span class="cov0" title="0">return nil</span>
+        })
+}
+
+func (db *DB) Stats(ctx context.Context) (core.DBStats, error) <span class="cov0" title="0">{
+        var stats core.DBStats
+
+        err := db.pool.QueryRow(ctx, `SELECT COUNT(*) FROM words`).Scan(&amp;stats.WordsTotal)
+        if err != nil </span><span class="cov0" title="0">{
+                return core.DBStats{}, fmt.Errorf("count total words: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">err = db.pool.QueryRow(ctx, `SELECT COUNT(DISTINCT word) FROM words`).Scan(&amp;stats.WordsUnique)
+        if err != nil </span><span class="cov0" title="0">{
+                return core.DBStats{}, fmt.Errorf("count unique words: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">err = db.pool.QueryRow(ctx, `SELECT COUNT(*) FROM comics`).Scan(&amp;stats.ComicsFetched)
+        if err != nil </span><span class="cov0" title="0">{
+                return core.DBStats{}, fmt.Errorf("count comics: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return stats, nil</span>
+}
+
+func (db *DB) IDs(ctx context.Context) ([]int, error) <span class="cov0" title="0">{
+        rows, err := db.pool.Query(ctx, `SELECT id FROM comics ORDER BY id`)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("select comic ids: %s", err.Error())
+        }</span>
+        <span class="cov0" title="0">defer rows.Close()
+
+        var ids []int
+        for rows.Next() </span><span class="cov0" title="0">{
+                var id int
+                if err := rows.Scan(&amp;id); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("scan comic id: %s", err.Error())
+                }</span>
+
+                <span class="cov0" title="0">ids = append(ids, id)</span>
+        }
+
+        <span class="cov0" title="0">if err := rows.Err(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("rows error: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return ids, nil</span>
+}
+
+func (db *DB) Drop(ctx context.Context) error <span class="cov0" title="0">{
+        return db.txManager.Do(ctx, func(txCtx context.Context) error </span><span class="cov0" title="0">{
+                tx, err := db.ctxManager.FromContext(txCtx)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("get transaction from context: %s", err.Error())
+                }</span>
+
+                <span class="cov0" title="0">_, err = tx.Raw().Exec(txCtx, `DELETE FROM words`)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("delete words: %s", err.Error())
+                }</span>
+
+                <span class="cov0" title="0">_, err = tx.Raw().Exec(txCtx, `DELETE FROM comics`)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("delete comics: %s", err.Error())
+                }</span>
+
+                <span class="cov0" title="0">return nil</span>
+        })
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package tx
+
+import (
+        "context"
+        "fmt"
+
+        "github.com/jackc/pgx/v5"
+        "github.com/jackc/pgx/v5/pgxpool"
+)
+
+type ctxKey struct{}
+
+var txKey = ctxKey{}
+
+type CtxManager interface {
+        FromContext(ctx context.Context) (Transaction, error)
+        WithTx(ctx context.Context, tx Transaction) context.Context
+        Default(ctx context.Context) (Transaction, error)
+}
+
+type ctxManager struct {
+        pool *pgxpool.Pool
+}
+
+func NewCtxManager(pool *pgxpool.Pool) CtxManager <span class="cov0" title="0">{
+        return &amp;ctxManager{pool: pool}
+}</span>
+
+func (m *ctxManager) FromContext(ctx context.Context) (Transaction, error) <span class="cov0" title="0">{
+        tx, ok := ctx.Value(txKey).(pgx.Tx)
+        if !ok </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("no transaction found in context")
+        }</span>
+
+        <span class="cov0" title="0">return NewTransaction(tx), nil</span>
+}
+
+func (m *ctxManager) WithTx(ctx context.Context, tx Transaction) context.Context <span class="cov0" title="0">{
+        return context.WithValue(ctx, txKey, tx.Raw())
+}</span>
+
+func (m *ctxManager) Default(ctx context.Context) (Transaction, error) <span class="cov0" title="0">{
+        tx, err := m.pool.Begin(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to begin transaction: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return NewTransaction(tx), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package tx
+
+import (
+        "context"
+
+        "github.com/jackc/pgx/v5"
+)
+
+type Transaction interface {
+        Commit(ctx context.Context) error
+        Rollback(ctx context.Context) error
+        Raw() pgx.Tx
+}
+
+type transaction struct {
+        tx pgx.Tx
+}
+
+func NewTransaction(tx pgx.Tx) Transaction <span class="cov0" title="0">{
+        return &amp;transaction{tx: tx}
+}</span>
+
+func (t *transaction) Commit(ctx context.Context) error <span class="cov0" title="0">{
+        return t.tx.Commit(ctx)
+}</span>
+
+func (t *transaction) Rollback(ctx context.Context) error <span class="cov0" title="0">{
+        return t.tx.Rollback(ctx)
+}</span>
+
+func (t *transaction) Raw() pgx.Tx <span class="cov0" title="0">{
+        return t.tx
+}</span>
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package tx
+
+import (
+        "context"
+        "log/slog"
+)
+
+type TxManager interface {
+        Do(ctx context.Context, fn func(context.Context) error) error
+}
+
+type txManager struct {
+        ctxManager CtxManager
+        logger     *slog.Logger
+}
+
+func NewTxManager(ctxManager CtxManager, logger *slog.Logger) TxManager <span class="cov0" title="0">{
+        return &amp;txManager{
+                ctxManager: ctxManager,
+                logger:     logger,
+        }
+}</span>
+
+func (m *txManager) Do(ctx context.Context, fn func(context.Context) error) error <span class="cov0" title="0">{
+        tx, err := m.ctxManager.Default(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                m.logger.Error("failed to start transaction", slog.Any("error", err))
+                return err
+        }</span>
+
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                _ = tx.Rollback(ctx)
+        }</span>()
+
+        <span class="cov0" title="0">txCtx := m.ctxManager.WithTx(ctx, tx)
+
+        if err := fn(txCtx); err != nil </span><span class="cov0" title="0">{
+                m.logger.Warn("transaction rollback", slog.Any("error", err))
+                return err
+        }</span>
+
+        <span class="cov0" title="0">if err := tx.Commit(ctx); err != nil </span><span class="cov0" title="0">{
+                m.logger.Error("failed to commit transaction", slog.Any("error", err))
+                return err
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package grpc
+
+import (
+        "context"
+        "log/slog"
+
+        "google.golang.org/grpc/codes"
+        "google.golang.org/grpc/status"
+        "google.golang.org/protobuf/types/known/emptypb"
+
+        updatepb "yadro.com/course/proto/update"
+        "yadro.com/course/update/adapters/nats"
+        "yadro.com/course/update/core"
+)
+
+func NewServer(service core.Updater, publisher *nats.Publisher, log *slog.Logger) *Server <span class="cov8" title="1">{
+        return &amp;Server{
+                service:   service,
+                publisher: publisher,
+                log:       log,
+        }
+}</span>
+
+type Server struct {
+        updatepb.UnimplementedUpdateServer
+        service   core.Updater
+        publisher *nats.Publisher
+        log       *slog.Logger
+}
+
+func (s *Server) Ping(_ context.Context, _ *emptypb.Empty) (*emptypb.Empty, error) <span class="cov8" title="1">{
+        return &amp;emptypb.Empty{}, nil
+}</span>
+
+func (s *Server) Status(ctx context.Context, _ *emptypb.Empty) (*updatepb.StatusReply, error) <span class="cov8" title="1">{
+        statusValue := s.service.Status(ctx)
+
+        var pbStatus updatepb.Status
+        switch statusValue </span>{
+        case core.StatusRunning:<span class="cov8" title="1">
+                pbStatus = updatepb.Status_STATUS_RUNNING</span>
+        case core.StatusIdle:<span class="cov8" title="1">
+                pbStatus = updatepb.Status_STATUS_IDLE</span>
+        default:<span class="cov0" title="0">
+                pbStatus = updatepb.Status_STATUS_UNSPECIFIED</span>
+        }
+
+        <span class="cov8" title="1">return &amp;updatepb.StatusReply{Status: pbStatus}, nil</span>
+}
+
+func (s *Server) Update(ctx context.Context, _ *emptypb.Empty) (*emptypb.Empty, error) <span class="cov8" title="1">{
+        if err := s.service.Update(ctx); err != nil </span><span class="cov8" title="1">{
+                if err == core.ErrUpdateInProgress </span><span class="cov8" title="1">{
+                        return nil, status.Error(codes.AlreadyExists, err.Error())
+                }</span>
+
+                <span class="cov8" title="1">return nil, status.Error(codes.Internal, err.Error())</span>
+        }
+
+        <span class="cov8" title="1">if s.publisher != nil </span><span class="cov0" title="0">{
+                if err := s.publisher.PublishDBUpdated(); err != nil </span><span class="cov0" title="0">{
+                        if s.log != nil </span><span class="cov0" title="0">{
+                                s.log.Warn("failed to publish DB updated event", "error", err)
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">return &amp;emptypb.Empty{}, nil</span>
+}
+
+func (s *Server) Stats(ctx context.Context, _ *emptypb.Empty) (*updatepb.StatsReply, error) <span class="cov8" title="1">{
+        stats, err := s.service.Stats(ctx)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, status.Error(codes.Internal, err.Error())
+        }</span>
+
+        <span class="cov8" title="1">return &amp;updatepb.StatsReply{
+                WordsTotal:    int64(stats.WordsTotal),
+                WordsUnique:   int64(stats.WordsUnique),
+                ComicsFetched: int64(stats.ComicsFetched),
+                ComicsTotal:   int64(stats.ComicsTotal),
+        }, nil</span>
+}
+
+func (s *Server) Drop(ctx context.Context, _ *emptypb.Empty) (*emptypb.Empty, error) <span class="cov8" title="1">{
+        if err := s.service.Drop(ctx); err != nil </span><span class="cov8" title="1">{
+                return nil, status.Error(codes.Internal, err.Error())
+        }</span>
+
+        <span class="cov8" title="1">if s.publisher != nil </span><span class="cov0" title="0">{
+                if err := s.publisher.PublishDBDropped(); err != nil </span><span class="cov0" title="0">{
+                        if s.log != nil </span><span class="cov0" title="0">{
+                                s.log.Warn("failed to publish DB dropped event", "error", err)
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">return &amp;emptypb.Empty{}, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package nats
+
+import (
+        "fmt"
+        "log/slog"
+
+        "github.com/nats-io/nats.go"
+)
+
+const (
+        TopicDBUpdated = "xkcd.db.updated"
+        TopicDBDropped = "xkcd.db.dropped"
+)
+
+type Publisher struct {
+        conn *nats.Conn
+        log  *slog.Logger
+}
+
+func NewPublisher(address string, log *slog.Logger) (*Publisher, error) <span class="cov0" title="0">{
+        if address == "" </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("broker address must be set")
+        }</span>
+
+        <span class="cov0" title="0">conn, err := nats.Connect(address)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to connect to NATS: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">log.Info("connected to NATS broker", "address", address)
+
+        return &amp;Publisher{
+                conn: conn,
+                log:  log,
+        }, nil</span>
+}
+
+func (p *Publisher) PublishDBUpdated() error <span class="cov0" title="0">{
+        if err := p.conn.Publish(TopicDBUpdated, []byte("XKCD DB has been updated")); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to publish DB updated event: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">err := p.conn.Flush()
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to flush NATS connection: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">p.log.Info("published DB updated event", "topic", TopicDBUpdated)
+
+        return nil</span>
+}
+
+func (p *Publisher) PublishDBDropped() error <span class="cov0" title="0">{
+        if err := p.conn.Publish(TopicDBDropped, []byte("XKCD DB has been dropped")); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to publish DB dropped event: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">err := p.conn.Flush()
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to flush NATS connection: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">p.log.Info("published DB dropped event", "topic", TopicDBDropped)
+
+        return nil</span>
+}
+
+func (p *Publisher) Close() error <span class="cov0" title="0">{
+        if p.conn != nil </span><span class="cov0" title="0">{
+                p.conn.Close()
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package words
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/credentials/insecure"
+        "google.golang.org/protobuf/types/known/emptypb"
+
+        wordspb "yadro.com/course/proto/words"
+)
+
+type Client struct {
+        log    *slog.Logger
+        client wordspb.WordsClient
+}
+
+func NewClient(address string, log *slog.Logger) (*Client, error) <span class="cov0" title="0">{
+        conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(insecure.NewCredentials()))
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return &amp;Client{
+                client: wordspb.NewWordsClient(conn),
+                log:    log,
+        }, nil</span>
+}
+
+func (c Client) Norm(ctx context.Context, phrase string) ([]string, error) <span class="cov0" title="0">{
+        resp, err := c.client.Norm(ctx, &amp;wordspb.WordsRequest{Phrase: phrase})
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("norm request failed: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return resp.GetWords(), nil</span>
+}
+
+func (c Client) Ping(ctx context.Context) error <span class="cov0" title="0">{
+        _, err := c.client.Ping(ctx, &amp;emptypb.Empty{})
+
+        return err
+}</span>
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package xkcd
+
+import (
+        "context"
+        "encoding/json"
+        "fmt"
+        "io"
+        "log/slog"
+        "net/http"
+        "strings"
+        "time"
+
+        "yadro.com/course/update/core"
+)
+
+type Client struct {
+        log    *slog.Logger
+        client http.Client
+        url    string
+}
+
+type xkcdResponse struct {
+        Num        int    `json:"num"`
+        Img        string `json:"img"`
+        Title      string `json:"title"`
+        SafeTitle  string `json:"safe_title"`
+        Transcript string `json:"transcript"`
+        Alt        string `json:"alt"`
+}
+
+func NewClient(url string, timeout time.Duration, log *slog.Logger) (*Client, error) <span class="cov8" title="1">{
+        if url == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("empty base url specified")
+        }</span>
+
+        <span class="cov8" title="1">return &amp;Client{
+                client: http.Client{Timeout: timeout},
+                log:    log,
+                url:    url,
+        }, nil</span>
+}
+
+func (c Client) requestJSON(ctx context.Context, url string, out any) error <span class="cov8" title="1">{
+        const maxAttempts = 5
+
+        backoff := time.Second
+
+        for attempt := 1; attempt &lt;= maxAttempts; attempt++ </span><span class="cov8" title="1">{
+                req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("create request: %s", err.Error())
+                }</span>
+
+                <span class="cov8" title="1">resp, err := c.client.Do(req)
+                if err == nil &amp;&amp; resp != nil &amp;&amp; resp.StatusCode == http.StatusOK </span><span class="cov8" title="1">{
+                        defer func() </span><span class="cov8" title="1">{
+                                if err := resp.Body.Close(); err != nil </span><span class="cov0" title="0">{
+                                        c.log.Error("Failed to close response body:", "error", err)
+                                }</span>
+                        }()
+
+                        <span class="cov8" title="1">if err := json.NewDecoder(resp.Body).Decode(out); err != nil </span><span class="cov8" title="1">{
+                                return fmt.Errorf("decode response: %s", err.Error())
+                        }</span>
+
+                        <span class="cov8" title="1">return nil</span>
+                }
+
+                <span class="cov8" title="1">var status int
+                var bodySnippet string
+                if resp != nil </span><span class="cov8" title="1">{
+                        status = resp.StatusCode
+
+                        b, _ := io.ReadAll(resp.Body)
+
+                        _ = resp.Body.Close()
+                        if len(b) &gt; 256 </span><span class="cov0" title="0">{
+                                b = b[:256]
+                        }</span>
+
+                        <span class="cov8" title="1">bodySnippet = string(b)</span>
+                }
+
+                <span class="cov8" title="1">if attempt == maxAttempts </span><span class="cov8" title="1">{
+                        if err != nil </span><span class="cov8" title="1">{
+                                return fmt.Errorf("do request: %s", err.Error())
+                        }</span>
+
+                        <span class="cov8" title="1">return fmt.Errorf("unexpected status %d: %s", status, bodySnippet)</span>
+                }
+
+                <span class="cov8" title="1">c.log.Warn("xkcd request failed, will retry", "attempt", attempt, "status", status, "error", err)
+                time.Sleep(backoff)
+
+                if backoff &lt; 8*time.Second </span><span class="cov8" title="1">{
+                        backoff *= 2
+                }</span>
+        }
+
+        <span class="cov0" title="0">return fmt.Errorf("unreachable")</span>
+}
+
+func (c Client) Get(ctx context.Context, id int) (core.XKCDInfo, error) <span class="cov8" title="1">{
+        baseURL := strings.TrimSuffix(c.url, "/")
+        url := fmt.Sprintf("%s/%d/info.0.json", baseURL, id)
+
+        var xkcdResp xkcdResponse
+        if err := c.requestJSON(ctx, url, &amp;xkcdResp); err != nil </span><span class="cov8" title="1">{
+                return core.XKCDInfo{}, err
+        }</span>
+
+        <span class="cov8" title="1">return core.XKCDInfo{
+                ID:         xkcdResp.Num,
+                URL:        xkcdResp.Img,
+                Title:      xkcdResp.Title,
+                SafeTitle:  xkcdResp.SafeTitle,
+                Transcript: xkcdResp.Transcript,
+                Alt:        xkcdResp.Alt,
+        }, nil</span>
+}
+
+func (c Client) LastID(ctx context.Context) (int, error) <span class="cov8" title="1">{
+        baseURL := strings.TrimSuffix(c.url, "/")
+        url := fmt.Sprintf("%s/info.0.json", baseURL)
+
+        var xkcdResp xkcdResponse
+        if err := c.requestJSON(ctx, url, &amp;xkcdResp); err != nil </span><span class="cov8" title="1">{
+                return 0, err
+        }</span>
+
+        <span class="cov8" title="1">return xkcdResp.Num, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package main
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+        "net"
+        "os"
+        "os/signal"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/reflection"
+
+        updatepb "yadro.com/course/proto/update"
+        "yadro.com/course/update/adapters/db"
+        updategrpc "yadro.com/course/update/adapters/grpc"
+        "yadro.com/course/update/adapters/nats"
+        "yadro.com/course/update/adapters/words"
+        "yadro.com/course/update/adapters/xkcd"
+        "yadro.com/course/update/config"
+        "yadro.com/course/update/core"
+)
+
+func main() <span class="cov0" title="0">{
+        cfg, err := config.LoadConfig()
+        if err != nil </span><span class="cov0" title="0">{
+                _, _ = os.Stderr.WriteString("config load error: " + err.Error() + "\n")
+                os.Exit(1)
+                return
+        }</span>
+
+        <span class="cov0" title="0">log := mustMakeLogger(cfg.UpdateServer.LogLevel)
+
+        if err := run(cfg, log); err != nil </span><span class="cov0" title="0">{
+                log.Error("server failed", "error", err)
+                os.Exit(1)
+        }</span>
+}
+
+func run(cfg *config.Config, log *slog.Logger) error <span class="cov0" title="0">{
+        log.Info("starting update server", "addr", cfg.UpdateServer.Address)
+        log.Debug("debug messages are enabled")
+
+        storage, err := db.New(log, cfg.UpdateServer.DBAddress)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to connect to db: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">if err := storage.Migrate(); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to migrate db: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">xkcd, err := xkcd.NewClient(cfg.UpdateServer.XKCD.URL, cfg.UpdateServer.XKCD.Timeout, log)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed create XKCD client: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">words, err := words.NewClient(cfg.UpdateServer.WordsAddress, log)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed create Words client: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">updater, err := core.NewService(log, storage, xkcd, words, cfg.UpdateServer.XKCD.Concurrency)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed create Update service: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">var publisher *nats.Publisher
+        if cfg.UpdateServer.BrokerAddress != "" </span><span class="cov0" title="0">{
+                publisher, err = nats.NewPublisher(cfg.UpdateServer.BrokerAddress, log)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to create NATS publisher: %s", err.Error())
+                }</span>
+
+                <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                        if err := publisher.Close(); err != nil </span><span class="cov0" title="0">{
+                                log.Warn("failed to close NATS publisher", "error", err)
+                        }</span>
+                }()
+        }
+
+        <span class="cov0" title="0">listener, err := net.Listen("tcp", cfg.UpdateServer.Address)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to listen: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">s := grpc.NewServer()
+
+        updatepb.RegisterUpdateServer(s, updategrpc.NewServer(updater, publisher, log))
+        reflection.Register(s)
+
+        ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+        defer stop()
+
+        go func() </span><span class="cov0" title="0">{
+                &lt;-ctx.Done()
+                log.Debug("shutting down server")
+                s.GracefulStop()
+        }</span>()
+
+        <span class="cov0" title="0">if err := s.Serve(listener); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to serve: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+func mustMakeLogger(logLevel string) *slog.Logger <span class="cov0" title="0">{
+        var level slog.Level
+
+        switch logLevel </span>{
+        case "DEBUG", "debug":<span class="cov0" title="0">
+                level = slog.LevelDebug</span>
+        case "INFO", "info":<span class="cov0" title="0">
+                level = slog.LevelInfo</span>
+        case "WARN", "WARNING", "warn", "warning":<span class="cov0" title="0">
+                level = slog.LevelWarn</span>
+        case "ERROR", "error":<span class="cov0" title="0">
+                level = slog.LevelError</span>
+        default:<span class="cov0" title="0">
+                level = slog.LevelInfo</span>
+        }
+
+        <span class="cov0" title="0">handler := slog.NewTextHandler(os.Stderr, &amp;slog.HandlerOptions{Level: level})
+
+        return slog.New(handler)</span>
+}
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">package config
+
+import (
+        "flag"
+        "fmt"
+        "time"
+
+        "github.com/ilyakaznacheev/cleanenv"
+)
+
+type XKCD struct {
+        URL         string        `yaml:"url" env:"XKCD_URL"`
+        Concurrency int           `yaml:"concurrency" env:"XKCD_CONCURRENCY"`
+        Timeout     time.Duration `yaml:"timeout" env:"XKCD_TIMEOUT"`
+        CheckPeriod time.Duration `yaml:"check_period" env:"XKCD_CHECK_PERIOD"`
+}
+
+func (x *XKCD) validate() error <span class="cov0" title="0">{
+        if x.URL == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("xkcd URL must be set")
+        }</span>
+
+        <span class="cov0" title="0">if x.Concurrency &lt;= 0 </span><span class="cov0" title="0">{
+                return fmt.Errorf("xkcd concurrency must be positive")
+        }</span>
+
+        <span class="cov0" title="0">if x.Timeout &lt;= 0 </span><span class="cov0" title="0">{
+                return fmt.Errorf("xkcd timeout must be positive")
+        }</span>
+
+        <span class="cov0" title="0">if x.CheckPeriod &lt;= 0 </span><span class="cov0" title="0">{
+                return fmt.Errorf("xkcd check period must be positive")
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+type UpdateServer struct {
+        LogLevel     string `yaml:"log_level" env:"LOG_LEVEL"`
+        Address      string `yaml:"update_address" env:"UPDATE_ADDRESS"`
+        XKCD         XKCD   `yaml:"xkcd"`
+        DBAddress    string `yaml:"db_address" env:"DB_ADDRESS"`
+        WordsAddress string `yaml:"words_address" env:"WORDS_ADDRESS"`
+        BrokerAddress string `yaml:"broker_address" env:"BROKER_ADDRESS"`
+}
+
+func (u *UpdateServer) validate() error <span class="cov0" title="0">{
+        if u.Address == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("update address must be set")
+        }</span>
+
+        <span class="cov0" title="0">if u.DBAddress == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("db address must be set")
+        }</span>
+
+        <span class="cov0" title="0">if u.WordsAddress == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("words address must be set")
+        }</span>
+
+        <span class="cov0" title="0">if err := u.XKCD.validate(); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("invalid xkcd config: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+type Config struct {
+        UpdateServer UpdateServer `yaml:"update_server"`
+}
+
+func LoadConfig() (*Config, error) <span class="cov0" title="0">{
+        var configPath string
+        flag.StringVar(&amp;configPath, "config", "", "path to config file")
+        flag.Parse()
+
+        cfg := &amp;Config{}
+
+        if configPath != "" </span><span class="cov0" title="0">{
+                if err := cleanenv.ReadConfig(configPath, cfg); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to read config file: %s", err.Error())
+                }</span>
+        } else<span class="cov0" title="0"> {
+                if err := cleanenv.ReadEnv(cfg); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to read environment variables: %s", err.Error())
+                }</span>
+        }
+
+        <span class="cov0" title="0">if err := cfg.UpdateServer.validate(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("invalid update server config: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return cfg, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file32" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: D:/Yadro/task9/search-services/update/core/ports.go
+//
+// Generated by this command:
+//
+//        mockgen -source=D:/Yadro/task9/search-services/update/core/ports.go -destination=D:/Yadro/task9/search-services/update/core/mock/ports.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        context "context"
+        reflect "reflect"
+
+        gomock "go.uber.org/mock/gomock"
+        core "yadro.com/course/update/core"
+)
+
+// MockUpdater is a mock of Updater interface.
+type MockUpdater struct {
+        ctrl     *gomock.Controller
+        recorder *MockUpdaterMockRecorder
+        isgomock struct{}
+}
+
+// MockUpdaterMockRecorder is the mock recorder for MockUpdater.
+type MockUpdaterMockRecorder struct {
+        mock *MockUpdater
+}
+
+// NewMockUpdater creates a new mock instance.
+func NewMockUpdater(ctrl *gomock.Controller) *MockUpdater <span class="cov0" title="0">{
+        mock := &amp;MockUpdater{ctrl: ctrl}
+        mock.recorder = &amp;MockUpdaterMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockUpdater) EXPECT() *MockUpdaterMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Drop mocks base method.
+func (m *MockUpdater) Drop(arg0 context.Context) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Drop", arg0)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Drop indicates an expected call of Drop.
+func (mr *MockUpdaterMockRecorder) Drop(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Drop", reflect.TypeOf((*MockUpdater)(nil).Drop), arg0)
+}</span>
+
+// Stats mocks base method.
+func (m *MockUpdater) Stats(arg0 context.Context) (core.ServiceStats, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Stats", arg0)
+        ret0, _ := ret[0].(core.ServiceStats)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Stats indicates an expected call of Stats.
+func (mr *MockUpdaterMockRecorder) Stats(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Stats", reflect.TypeOf((*MockUpdater)(nil).Stats), arg0)
+}</span>
+
+// Status mocks base method.
+func (m *MockUpdater) Status(arg0 context.Context) core.ServiceStatus <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Status", arg0)
+        ret0, _ := ret[0].(core.ServiceStatus)
+        return ret0
+}</span>
+
+// Status indicates an expected call of Status.
+func (mr *MockUpdaterMockRecorder) Status(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Status", reflect.TypeOf((*MockUpdater)(nil).Status), arg0)
+}</span>
+
+// Update mocks base method.
+func (m *MockUpdater) Update(arg0 context.Context) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Update", arg0)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Update indicates an expected call of Update.
+func (mr *MockUpdaterMockRecorder) Update(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Update", reflect.TypeOf((*MockUpdater)(nil).Update), arg0)
+}</span>
+
+// MockDB is a mock of DB interface.
+type MockDB struct {
+        ctrl     *gomock.Controller
+        recorder *MockDBMockRecorder
+        isgomock struct{}
+}
+
+// MockDBMockRecorder is the mock recorder for MockDB.
+type MockDBMockRecorder struct {
+        mock *MockDB
+}
+
+// NewMockDB creates a new mock instance.
+func NewMockDB(ctrl *gomock.Controller) *MockDB <span class="cov0" title="0">{
+        mock := &amp;MockDB{ctrl: ctrl}
+        mock.recorder = &amp;MockDBMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockDB) EXPECT() *MockDBMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Add mocks base method.
+func (m *MockDB) Add(arg0 context.Context, arg1 core.Comics) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Add", arg0, arg1)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Add indicates an expected call of Add.
+func (mr *MockDBMockRecorder) Add(arg0, arg1 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Add", reflect.TypeOf((*MockDB)(nil).Add), arg0, arg1)
+}</span>
+
+// Drop mocks base method.
+func (m *MockDB) Drop(arg0 context.Context) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Drop", arg0)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// Drop indicates an expected call of Drop.
+func (mr *MockDBMockRecorder) Drop(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Drop", reflect.TypeOf((*MockDB)(nil).Drop), arg0)
+}</span>
+
+// IDs mocks base method.
+func (m *MockDB) IDs(arg0 context.Context) ([]int, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "IDs", arg0)
+        ret0, _ := ret[0].([]int)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// IDs indicates an expected call of IDs.
+func (mr *MockDBMockRecorder) IDs(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IDs", reflect.TypeOf((*MockDB)(nil).IDs), arg0)
+}</span>
+
+// Stats mocks base method.
+func (m *MockDB) Stats(arg0 context.Context) (core.DBStats, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Stats", arg0)
+        ret0, _ := ret[0].(core.DBStats)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Stats indicates an expected call of Stats.
+func (mr *MockDBMockRecorder) Stats(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Stats", reflect.TypeOf((*MockDB)(nil).Stats), arg0)
+}</span>
+
+// MockXKCD is a mock of XKCD interface.
+type MockXKCD struct {
+        ctrl     *gomock.Controller
+        recorder *MockXKCDMockRecorder
+        isgomock struct{}
+}
+
+// MockXKCDMockRecorder is the mock recorder for MockXKCD.
+type MockXKCDMockRecorder struct {
+        mock *MockXKCD
+}
+
+// NewMockXKCD creates a new mock instance.
+func NewMockXKCD(ctrl *gomock.Controller) *MockXKCD <span class="cov0" title="0">{
+        mock := &amp;MockXKCD{ctrl: ctrl}
+        mock.recorder = &amp;MockXKCDMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockXKCD) EXPECT() *MockXKCDMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Get mocks base method.
+func (m *MockXKCD) Get(arg0 context.Context, arg1 int) (core.XKCDInfo, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Get", arg0, arg1)
+        ret0, _ := ret[0].(core.XKCDInfo)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Get indicates an expected call of Get.
+func (mr *MockXKCDMockRecorder) Get(arg0, arg1 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Get", reflect.TypeOf((*MockXKCD)(nil).Get), arg0, arg1)
+}</span>
+
+// LastID mocks base method.
+func (m *MockXKCD) LastID(arg0 context.Context) (int, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "LastID", arg0)
+        ret0, _ := ret[0].(int)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// LastID indicates an expected call of LastID.
+func (mr *MockXKCDMockRecorder) LastID(arg0 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LastID", reflect.TypeOf((*MockXKCD)(nil).LastID), arg0)
+}</span>
+
+// MockWords is a mock of Words interface.
+type MockWords struct {
+        ctrl     *gomock.Controller
+        recorder *MockWordsMockRecorder
+        isgomock struct{}
+}
+
+// MockWordsMockRecorder is the mock recorder for MockWords.
+type MockWordsMockRecorder struct {
+        mock *MockWords
+}
+
+// NewMockWords creates a new mock instance.
+func NewMockWords(ctrl *gomock.Controller) *MockWords <span class="cov0" title="0">{
+        mock := &amp;MockWords{ctrl: ctrl}
+        mock.recorder = &amp;MockWordsMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockWords) EXPECT() *MockWordsMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Norm mocks base method.
+func (m *MockWords) Norm(ctx context.Context, phrase string) ([]string, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Norm", ctx, phrase)
+        ret0, _ := ret[0].([]string)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Norm indicates an expected call of Norm.
+func (mr *MockWordsMockRecorder) Norm(ctx, phrase any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Norm", reflect.TypeOf((*MockWords)(nil).Norm), ctx, phrase)
+}</span>
+</pre>
+		
+		<pre class="file" id="file33" style="display: none">package core
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+        "strings"
+        "sync"
+        "sync/atomic"
+)
+
+type Service struct {
+        log         *slog.Logger
+        db          DB
+        xkcd        XKCD
+        words       Words
+        concurrency int
+        updating    atomic.Bool
+}
+
+func NewService(
+        log *slog.Logger, db DB, xkcd XKCD, words Words, concurrency int,
+) (*Service, error) <span class="cov8" title="1">{
+        if concurrency &lt; 1 </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("wrong concurrency specified: %d", concurrency)
+        }</span>
+
+        <span class="cov8" title="1">return &amp;Service{
+                log:         log,
+                db:          db,
+                xkcd:        xkcd,
+                words:       words,
+                concurrency: concurrency,
+        }, nil</span>
+}
+
+func (s *Service) Update(ctx context.Context) error <span class="cov8" title="1">{
+        if !s.updating.CompareAndSwap(false, true) </span><span class="cov8" title="1">{
+                return ErrUpdateInProgress
+        }</span>
+
+        <span class="cov8" title="1">defer s.updating.Store(false)
+
+        return s.doUpdate(ctx)</span>
+}
+
+func (s *Service) doUpdate(ctx context.Context) error <span class="cov8" title="1">{
+        s.log.Info("starting update")
+
+        lastID, err := s.xkcd.LastID(ctx)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("get last ID: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">existingIDs, err := s.db.IDs(ctx)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("get existing IDs: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">existingSet := make(map[int]bool, len(existingIDs))
+        for _, id := range existingIDs </span><span class="cov8" title="1">{
+                existingSet[id] = true
+        }</span>
+
+        <span class="cov8" title="1">var idsToFetch []int
+        for i := 1; i &lt;= lastID; i++ </span><span class="cov8" title="1">{
+                if !existingSet[i] </span><span class="cov8" title="1">{
+                        idsToFetch = append(idsToFetch, i)
+                }</span>
+        }
+
+        <span class="cov8" title="1">if len(idsToFetch) == 0 </span><span class="cov8" title="1">{
+                s.log.Info("no new comics to fetch")
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">s.log.Info("fetching comics", "total", len(idsToFetch), "last_id", lastID)
+
+        type job struct {
+                id int
+        }
+
+        jobs := make(chan job)
+        results := make(chan error, s.concurrency)
+
+        var wg sync.WaitGroup
+        for i := 0; i &lt; s.concurrency; i++ </span><span class="cov8" title="1">{
+                wg.Go(func() </span><span class="cov8" title="1">{
+                        for j := range jobs </span><span class="cov8" title="1">{
+                                if err := s.processComic(ctx, j.id); err != nil </span><span class="cov8" title="1">{
+                                        s.log.Warn("failed to process comic", "id", j.id, "error", err)
+                                        results &lt;- err
+                                }</span> else<span class="cov8" title="1"> {
+                                        results &lt;- nil
+                                }</span>
+                        }
+                })
+        }
+
+        <span class="cov8" title="1">go func() </span><span class="cov8" title="1">{
+                defer close(jobs)
+                for _, id := range idsToFetch </span><span class="cov8" title="1">{
+                        select </span>{
+                        case &lt;-ctx.Done():<span class="cov0" title="0">
+                                return</span>
+                        case jobs &lt;- job{id: id}:<span class="cov8" title="1"></span>
+                        }
+                }
+        }()
+
+        <span class="cov8" title="1">go func() </span><span class="cov8" title="1">{
+                wg.Wait()
+                close(results)
+        }</span>()
+
+        <span class="cov8" title="1">var errs int
+        for err := range results </span><span class="cov8" title="1">{
+                if err != nil </span><span class="cov8" title="1">{
+                        errs++
+                }</span>
+        }
+
+        <span class="cov8" title="1">s.log.Info("update completed", "fetched", len(idsToFetch), "errors", errs)
+
+        return nil</span>
+}
+
+func (s *Service) processComic(ctx context.Context, id int) error <span class="cov8" title="1">{
+        xkcdInfo, err := s.xkcd.Get(ctx, id)
+        if err != nil </span><span class="cov8" title="1">{
+                if id == 404 </span><span class="cov8" title="1">{
+                        placeholder := Comics{ID: 404, URL: "", Words: []string{}}
+                        if err := s.db.Add(ctx, placeholder); err != nil </span><span class="cov8" title="1">{
+                                return fmt.Errorf("add placeholder comic 404: %s", err.Error())
+                        }</span>
+
+                        <span class="cov8" title="1">return nil</span>
+                }
+
+                <span class="cov8" title="1">return fmt.Errorf("get comic %d: %w", id, err)</span>
+        }
+
+        <span class="cov8" title="1">phrase := strings.Join([]string{
+                xkcdInfo.Title,
+                xkcdInfo.SafeTitle,
+                xkcdInfo.Transcript,
+                xkcdInfo.Alt,
+        }, " ")
+
+        words, err := s.words.Norm(ctx, phrase)
+        if err != nil </span><span class="cov8" title="1">{
+                s.log.Warn("failed to normalize words", "id", id, "error", err)
+                words = []string{}
+        }</span>
+
+        <span class="cov8" title="1">comics := Comics{
+                ID:         xkcdInfo.ID,
+                URL:        xkcdInfo.URL,
+                Title:      xkcdInfo.Title,
+                SafeTitle:  xkcdInfo.SafeTitle,
+                Transcript: xkcdInfo.Transcript,
+                Alt:        xkcdInfo.Alt,
+                Words:      words,
+        }
+
+        if err := s.db.Add(ctx, comics); err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("add comic to DB: %s", err.Error())
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (s *Service) Stats(ctx context.Context) (ServiceStats, error) <span class="cov8" title="1">{
+        dbStats, err := s.db.Stats(ctx)
+        if err != nil </span><span class="cov8" title="1">{
+                return ServiceStats{}, fmt.Errorf("get DB stats: %s", err.Error())
+        }</span>
+
+        <span class="cov8" title="1">lastID, err := s.xkcd.LastID(ctx)
+        if err != nil </span><span class="cov8" title="1">{
+                return ServiceStats{}, fmt.Errorf("get last ID: %s", err.Error())
+        }</span>
+
+        <span class="cov8" title="1">comicsTotal := dbStats.ComicsFetched
+        if dbStats.ComicsFetched == 0 </span><span class="cov8" title="1">{
+                comicsTotal = lastID
+        }</span>
+
+        <span class="cov8" title="1">return ServiceStats{
+                DBStats:     dbStats,
+                ComicsTotal: comicsTotal,
+        }, nil</span>
+}
+
+func (s *Service) Status(ctx context.Context) ServiceStatus <span class="cov8" title="1">{
+        if s.updating.Load() </span><span class="cov8" title="1">{
+                return StatusRunning
+        }</span>
+
+        <span class="cov8" title="1">return StatusIdle</span>
+}
+
+func (s *Service) Drop(ctx context.Context) error <span class="cov8" title="1">{
+        return s.db.Drop(ctx)
+}</span>
+</pre>
+		
+		<pre class="file" id="file34" style="display: none">package main
+
+import (
+        "log"
+        "os"
+
+        "yadro.com/course/words/internal/app"
+)
+
+func main() <span class="cov0" title="0">{
+        appWords, err := app.New()
+        if err != nil </span><span class="cov0" title="0">{
+                log.Printf("Failed to create a new app: %s", err.Error())
+                os.Exit(1)
+        }</span>
+
+        <span class="cov0" title="0">if err := appWords.Run(); err != nil </span><span class="cov0" title="0">{
+                log.Printf("Failed to start the app: %s", err.Error())
+                os.Exit(1)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file35" style="display: none">package config
+
+import (
+        "flag"
+        "fmt"
+        "time"
+
+        "github.com/ilyakaznacheev/cleanenv"
+)
+
+type WordsServer struct {
+        Port            int           `yaml:"port" env:"WORDS_GRPC_PORT"`
+        ReadTimeout     time.Duration `yaml:"read_timeout" env:"WORDS_READ_TIMEOUT"`
+        WriteTimeout    time.Duration `yaml:"write_timeout" env:"WORDS_WRITE_TIMEOUT"`
+        ShutdownTimeout time.Duration `yaml:"shutdown_timeout" env:"WORDS_SHUTDOWN_TIMEOUT"`
+        IdleTimeout     time.Duration `yaml:"idle_timeout" env:"WORDS_IDLE_TIMEOUT"`
+        MaxMessageSize  int           `yaml:"max_message_size" env:"WORDS_MAX_MESSAGE_SIZE"`
+}
+
+func (w *WordsServer) Address() string <span class="cov0" title="0">{
+        return fmt.Sprintf(":%d", w.Port)
+}</span>
+
+func (w *WordsServer) validate() error <span class="cov0" title="0">{
+        switch </span>{
+        case w.Port &lt;= 0 || w.Port &gt; 65535:<span class="cov0" title="0">
+                return fmt.Errorf("invalid port: %d", w.Port)</span>
+        case w.ReadTimeout &lt;= 0:<span class="cov0" title="0">
+                return fmt.Errorf("read timeout must be positive")</span>
+        case w.WriteTimeout &lt;= 0:<span class="cov0" title="0">
+                return fmt.Errorf("write timeout must be positive")</span>
+        case w.ShutdownTimeout &lt;= 0:<span class="cov0" title="0">
+                return fmt.Errorf("shutdown timeout must be positive")</span>
+        case w.IdleTimeout &lt;= 0:<span class="cov0" title="0">
+                return fmt.Errorf("idle timeout must be positive")</span>
+        case w.MaxMessageSize &lt;= 0:<span class="cov0" title="0">
+                return fmt.Errorf("max message size must be positive")</span>
+        default:<span class="cov0" title="0">
+                return nil</span>
+        }
+}
+
+type Config struct {
+        WordsServer WordsServer `yaml:"words_server"`
+}
+
+func LoadConfig() (*Config, error) <span class="cov0" title="0">{
+        var configPath string
+        flag.StringVar(&amp;configPath, "config", "", "path to config file")
+        flag.Parse()
+
+        cfg := &amp;Config{}
+
+        if configPath != "" </span><span class="cov0" title="0">{
+                if err := cleanenv.ReadConfig(configPath, cfg); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to read config file: %s", err.Error())
+                }</span>
+        } else<span class="cov0" title="0"> {
+                if err := cleanenv.ReadEnv(cfg); err != nil </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("failed to read environment variables: %s", err.Error())
+                }</span>
+        }
+
+        <span class="cov0" title="0">if err := cfg.WordsServer.validate(); err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("invalid words server config: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return cfg, nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file36" style="display: none">package app
+
+import (
+        "fmt"
+
+        "yadro.com/course/words/config"
+        "yadro.com/course/words/internal/controllers"
+        "yadro.com/course/words/internal/service"
+        grpcserver "yadro.com/course/words/pkg/grpc_server"
+)
+
+type App struct {
+        grpcServer *grpcserver.GRPCServer
+}
+
+func New() (*App, error) <span class="cov0" title="0">{
+        cfg, err := config.LoadConfig()
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">words := service.NewWordsService(cfg.WordsServer.MaxMessageSize)
+        service := service.NewService(words)
+        handler := controllers.NewHandler(*service)
+        grpcServer := grpcserver.New(cfg, handler)
+
+        return &amp;App{
+                grpcServer: grpcServer,
+        }, nil</span>
+}
+
+func (a *App) Run() error <span class="cov0" title="0">{
+        if err := a.grpcServer.Start(); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("app run failed: %s", err.Error())
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file37" style="display: none">package controllers
+
+import (
+        wordspb "yadro.com/course/proto/words"
+        "yadro.com/course/words/internal/service"
+)
+
+type Handler struct {
+        wordspb.UnimplementedWordsServer
+        service service.Service
+}
+
+func NewHandler(service service.Service) *Handler <span class="cov8" title="1">{
+        return &amp;Handler{
+                service: service,
+        }
+}</span>
+
+</pre>
+		
+		<pre class="file" id="file38" style="display: none">package controllers
+
+import (
+        "context"
+
+        "google.golang.org/grpc/codes"
+        "google.golang.org/grpc/status"
+
+        wordspb "yadro.com/course/proto/words"
+)
+
+func (h *Handler) Norm(ctx context.Context, req *wordspb.WordsRequest) (*wordspb.WordsReply, error) <span class="cov8" title="1">{
+        if err := h.service.WordsService.ValidateRequest(req.Phrase); err != nil </span><span class="cov8" title="1">{
+                return nil, status.Errorf(codes.ResourceExhausted, "invalid request: %s", err.Error())
+        }</span>
+
+        <span class="cov8" title="1">words, err := h.service.WordsService.NormalizeWords(req.Phrase)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, status.Errorf(codes.Internal, "failed to normalize words: %s", err.Error())
+        }</span>
+
+        <span class="cov8" title="1">return &amp;wordspb.WordsReply{
+                Words: words,
+        }, nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file39" style="display: none">package controllers
+
+import (
+        "context"
+
+        "google.golang.org/protobuf/types/known/emptypb"
+)
+
+func (h *Handler) Ping(ctx context.Context, req *emptypb.Empty) (*emptypb.Empty, error) <span class="cov8" title="1">{
+        return &amp;emptypb.Empty{}, nil
+}</span>
+
+</pre>
+		
+		<pre class="file" id="file40" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: D:/Yadro/task9/search-services/words/internal/service/words_service.go
+//
+// Generated by this command:
+//
+//        mockgen -source=D:/Yadro/task9/search-services/words/internal/service/words_service.go -destination=D:/Yadro/task9/search-services/words/internal/service/mock/words_service.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        reflect "reflect"
+
+        gomock "go.uber.org/mock/gomock"
+)
+
+// MockWordsService is a mock of WordsService interface.
+type MockWordsService struct {
+        ctrl     *gomock.Controller
+        recorder *MockWordsServiceMockRecorder
+        isgomock struct{}
+}
+
+// MockWordsServiceMockRecorder is the mock recorder for MockWordsService.
+type MockWordsServiceMockRecorder struct {
+        mock *MockWordsService
+}
+
+// NewMockWordsService creates a new mock instance.
+func NewMockWordsService(ctrl *gomock.Controller) *MockWordsService <span class="cov0" title="0">{
+        mock := &amp;MockWordsService{ctrl: ctrl}
+        mock.recorder = &amp;MockWordsServiceMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockWordsService) EXPECT() *MockWordsServiceMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// NormalizeWords mocks base method.
+func (m *MockWordsService) NormalizeWords(phrase string) ([]string, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "NormalizeWords", phrase)
+        ret0, _ := ret[0].([]string)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// NormalizeWords indicates an expected call of NormalizeWords.
+func (mr *MockWordsServiceMockRecorder) NormalizeWords(phrase any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "NormalizeWords", reflect.TypeOf((*MockWordsService)(nil).NormalizeWords), phrase)
+}</span>
+
+// ValidateRequest mocks base method.
+func (m *MockWordsService) ValidateRequest(phrase string) error <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "ValidateRequest", phrase)
+        ret0, _ := ret[0].(error)
+        return ret0
+}</span>
+
+// ValidateRequest indicates an expected call of ValidateRequest.
+func (mr *MockWordsServiceMockRecorder) ValidateRequest(phrase any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateRequest", reflect.TypeOf((*MockWordsService)(nil).ValidateRequest), phrase)
+}</span>
+
+// extractWords mocks base method.
+func (m *MockWordsService) extractWords(text string) []string <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "extractWords", text)
+        ret0, _ := ret[0].([]string)
+        return ret0
+}</span>
+
+// extractWords indicates an expected call of extractWords.
+func (mr *MockWordsServiceMockRecorder) extractWords(text any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "extractWords", reflect.TypeOf((*MockWordsService)(nil).extractWords), text)
+}</span>
+</pre>
+		
+		<pre class="file" id="file41" style="display: none">package service
+
+type Service struct {
+        WordsService WordsService
+}
+
+func NewService(wordsService WordsService) *Service <span class="cov0" title="0">{
+        return &amp;Service{
+                WordsService: wordsService,
+        }
+}</span>
+
+</pre>
+		
+		<pre class="file" id="file42" style="display: none">package service
+
+import (
+        "fmt"
+        "strings"
+        "unicode"
+
+        "github.com/kljensen/snowball"
+)
+
+type WordsService interface {
+        NormalizeWords(phrase string) ([]string, error)
+        extractWords(text string) []string
+        ValidateRequest(phrase string) error
+}
+
+type wordsService struct {
+        maxMessageSize int
+        stopWords      map[string]bool
+}
+
+func NewWordsService(maxMessageSize int) WordsService <span class="cov8" title="1">{
+        stopWords := map[string]bool{
+                "a": true, "an": true, "and": true, "are": true, "as": true, "at": true,
+                "be": true, "by": true, "for": true, "from": true, "has": true, "he": true,
+                "in": true, "is": true, "it": true, "its": true, "of": true, "on": true,
+                "that": true, "the": true, "to": true, "was": true, "will": true, "with": true,
+                "i": true, "you": true, "me": true, "him": true, "her": true, "us": true,
+                "them": true, "who": true, "what": true, "where": true, "when": true, "why": true,
+                "how": true, "or": true, "but": true, "so": true, "if": true, "then": true,
+                "this": true, "these": true, "those": true, "my": true, "your": true, "his": true,
+                "our": true, "their": true,
+        }
+
+        return &amp;wordsService{
+                maxMessageSize: maxMessageSize,
+                stopWords:      stopWords,
+        }
+}</span>
+
+func (s *wordsService) NormalizeWords(phrase string) ([]string, error) <span class="cov8" title="1">{
+        err := s.ValidateRequest(phrase)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">words := s.extractWords(phrase)
+        seen := make(map[string]bool)
+
+        var normalizedWords []string
+
+        for _, word := range words </span><span class="cov8" title="1">{
+                if s.stopWords[strings.ToLower(word)] </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">stemmed, _ := snowball.Stem(word, "english", true)
+                if stemmed != "" &amp;&amp; !seen[stemmed] </span><span class="cov8" title="1">{
+                        normalizedWords = append(normalizedWords, stemmed)
+                        seen[stemmed] = true
+                }</span>
+        }
+
+        <span class="cov8" title="1">return normalizedWords, nil</span>
+}
+
+func (s *wordsService) extractWords(text string) []string <span class="cov8" title="1">{
+        return strings.FieldsFunc(text, func(r rune) bool </span><span class="cov8" title="1">{
+                return !unicode.IsLetter(r) &amp;&amp; !unicode.IsDigit(r)
+        }</span>)
+}
+
+func (s *wordsService) ValidateRequest(phrase string) error <span class="cov8" title="1">{
+        if len(phrase) &gt; s.maxMessageSize </span><span class="cov8" title="1">{
+                return fmt.Errorf("message size exceeds limit: %d bytes", s.maxMessageSize)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+</pre>
+		
+		<pre class="file" id="file43" style="display: none">package grpcserver
+
+import (
+        "context"
+        "fmt"
+        "log"
+        "net"
+        "os/signal"
+        "syscall"
+        "time"
+
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/reflection"
+
+        wordspb "yadro.com/course/proto/words"
+        "yadro.com/course/words/config"
+        "yadro.com/course/words/internal/controllers"
+)
+
+type GRPCServer struct {
+        grpcServer *grpc.Server
+        config     *config.Config
+}
+
+func New(cfg *config.Config, handler *controllers.Handler) *GRPCServer <span class="cov0" title="0">{
+        grpcServer := grpc.NewServer(
+                grpc.MaxRecvMsgSize(cfg.WordsServer.MaxMessageSize),
+                grpc.MaxSendMsgSize(cfg.WordsServer.MaxMessageSize),
+        )
+
+        wordspb.RegisterWordsServer(grpcServer, handler)
+
+        reflection.Register(grpcServer)
+
+        return &amp;GRPCServer{
+                grpcServer: grpcServer,
+                config:     cfg,
+        }
+}</span>
+
+func (s *GRPCServer) Start() error <span class="cov0" title="0">{
+        ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+
+        listener, err := net.Listen("tcp", s.config.WordsServer.Address())
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to listen: %v", err)
+        }</span>
+
+        <span class="cov0" title="0">go func() </span><span class="cov0" title="0">{
+                log.Printf("Starting gRPC server on %s", s.config.WordsServer.Address())
+                if err := s.grpcServer.Serve(listener); err != nil </span><span class="cov0" title="0">{
+                        log.Printf("Failed to start gRPC server: %s", err.Error())
+                        stop()
+                }</span>
+        }()
+
+        <span class="cov0" title="0">&lt;-ctx.Done()
+        log.Println("Shutdown signal received, stopping gRPC server...")
+
+        return s.shutdown()</span>
+}
+
+func (s *GRPCServer) shutdown() error <span class="cov0" title="0">{
+        ctx, cancel := context.WithTimeout(context.Background(), s.config.WordsServer.ShutdownTimeout)
+        defer cancel()
+
+        time.AfterFunc(s.config.WordsServer.ShutdownTimeout, func() </span><span class="cov0" title="0">{
+                log.Println("Graceful shutdown timed out, forcing stop...")
+                s.grpcServer.Stop()
+        }</span>)
+
+        <span class="cov0" title="0">done := make(chan struct{})
+        go func() </span><span class="cov0" title="0">{
+                s.grpcServer.GracefulStop()
+                close(done)
+        }</span>()
+
+        <span class="cov0" title="0">select </span>{
+        case &lt;-ctx.Done():<span class="cov0" title="0">
+                log.Println("Server forced to shutdown")
+                return fmt.Errorf("server forced to shutdown")</span>
+        default:<span class="cov0" title="0">
+                log.Println("Server exited gracefully")
+                return nil</span>
+        }
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

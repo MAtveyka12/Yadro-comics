@@ -1,0 +1,9 @@
+log_level: INFO
+search_address: :8080
+db_address: postgres://postgres:password@postgres:5432/postgres
+words_address: words:8080
+broker_address: nats://nats:4222
+index_ttl: 24h
+default_limit: 10
+max_limit: 50
+
